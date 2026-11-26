@@ -1,0 +1,440 @@
+{
+  "Weddings": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-1.jpg",
+      "alt": "Weddings Photography - image-1.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-1.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-10.jpg",
+      "alt": "Weddings Photography - image-10.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-10.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-11.jpg",
+      "alt": "Weddings Photography - image-11.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-11.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-2.jpg",
+      "alt": "Weddings Photography - image-2.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-2.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-3.jpg",
+      "alt": "Weddings Photography - image-3.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-3.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-4.jpg",
+      "alt": "Weddings Photography - image-4.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-4.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-5.jpg",
+      "alt": "Weddings Photography - image-5.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-5.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-6.jpg",
+      "alt": "Weddings Photography - image-6.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-6.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-7.jpg",
+      "alt": "Weddings Photography - image-7.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-7.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-8.jpg",
+      "alt": "Weddings Photography - image-8.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-8.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Wedding-Films/image-9.jpg",
+      "alt": "Weddings Photography - image-9.jpg",
+      "category": "Weddings",
+      "path": "Wedding-Films/image-9.jpg"
+    }
+  ],
+  "Pre-Wedding": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Pre-Wedding/image-1.jpg",
+      "alt": "Pre-Wedding Photography - image-1.jpg",
+      "category": "Pre-Wedding",
+      "path": "Pre-Wedding/image-1.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Pre-Wedding/image-2.jpg",
+      "alt": "Pre-Wedding Photography - image-2.jpg",
+      "category": "Pre-Wedding",
+      "path": "Pre-Wedding/image-2.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Pre-Wedding/image-3.jpg",
+      "alt": "Pre-Wedding Photography - image-3.jpg",
+      "category": "Pre-Wedding",
+      "path": "Pre-Wedding/image-3.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Pre-Wedding/image-4.jpg",
+      "alt": "Pre-Wedding Photography - image-4.jpg",
+      "category": "Pre-Wedding",
+      "path": "Pre-Wedding/image-4.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Pre-Wedding/image-5.jpg",
+      "alt": "Pre-Wedding Photography - image-5.jpg",
+      "category": "Pre-Wedding",
+      "path": "Pre-Wedding/image-5.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Pre-Wedding/image-6.jpg",
+      "alt": "Pre-Wedding Photography - image-6.jpg",
+      "category": "Pre-Wedding",
+      "path": "Pre-Wedding/image-6.jpg"
+    }
+  ],
+  "Haldi & Mehndi": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-1.jpg",
+      "alt": "Haldi & Mehndi Photography - image-1.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-1.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-10.jpg",
+      "alt": "Haldi & Mehndi Photography - image-10.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-10.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-11.jpg",
+      "alt": "Haldi & Mehndi Photography - image-11.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-11.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-2.jpg",
+      "alt": "Haldi & Mehndi Photography - image-2.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-2.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-3.jpg",
+      "alt": "Haldi & Mehndi Photography - image-3.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-3.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-4.jpg",
+      "alt": "Haldi & Mehndi Photography - image-4.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-4.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-5.jpg",
+      "alt": "Haldi & Mehndi Photography - image-5.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-5.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-6.jpg",
+      "alt": "Haldi & Mehndi Photography - image-6.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-6.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-7.jpg",
+      "alt": "Haldi & Mehndi Photography - image-7.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-7.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-8.jpg",
+      "alt": "Haldi & Mehndi Photography - image-8.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-8.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Haldi-Mehndi/image-9.jpg",
+      "alt": "Haldi & Mehndi Photography - image-9.jpg",
+      "category": "Haldi & Mehndi",
+      "path": "Haldi-Mehndi/image-9.jpg"
+    }
+  ],
+  "Engagement": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Engagement/image-1.jpg",
+      "alt": "Engagement Photography - image-1.jpg",
+      "category": "Engagement",
+      "path": "Engagement/image-1.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Engagement/image-2.jpg",
+      "alt": "Engagement Photography - image-2.jpg",
+      "category": "Engagement",
+      "path": "Engagement/image-2.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Engagement/image-3.jpg",
+      "alt": "Engagement Photography - image-3.jpg",
+      "category": "Engagement",
+      "path": "Engagement/image-3.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Engagement/image-4.jpg",
+      "alt": "Engagement Photography - image-4.jpg",
+      "category": "Engagement",
+      "path": "Engagement/image-4.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Engagement/image-5.jpg",
+      "alt": "Engagement Photography - image-5.jpg",
+      "category": "Engagement",
+      "path": "Engagement/image-5.jpg"
+    }
+  ],
+  "Birthdays": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Birthdays/image-1.jpg",
+      "alt": "Birthdays Photography - image-1.jpg",
+      "category": "Birthdays",
+      "path": "Birthdays/image-1.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Birthdays/image-2.jpg",
+      "alt": "Birthdays Photography - image-2.jpg",
+      "category": "Birthdays",
+      "path": "Birthdays/image-2.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Birthdays/image-3.jpg",
+      "alt": "Birthdays Photography - image-3.jpg",
+      "category": "Birthdays",
+      "path": "Birthdays/image-3.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Birthdays/image-4.jpg",
+      "alt": "Birthdays Photography - image-4.jpg",
+      "category": "Birthdays",
+      "path": "Birthdays/image-4.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Birthdays/image-5.jpg",
+      "alt": "Birthdays Photography - image-5.jpg",
+      "category": "Birthdays",
+      "path": "Birthdays/image-5.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Birthdays/image-6.jpg",
+      "alt": "Birthdays Photography - image-6.jpg",
+      "category": "Birthdays",
+      "path": "Birthdays/image-6.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Birthdays/image-7.jpg",
+      "alt": "Birthdays Photography - image-7.jpg",
+      "category": "Birthdays",
+      "path": "Birthdays/image-7.jpg"
+    }
+  ],
+  "Commercial Shoots": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Commercial-Shoots/image-1.jpg",
+      "alt": "Commercial Shoots Photography - image-1.jpg",
+      "category": "Commercial Shoots",
+      "path": "Commercial-Shoots/image-1.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Commercial-Shoots/image-2.jpg",
+      "alt": "Commercial Shoots Photography - image-2.jpg",
+      "category": "Commercial Shoots",
+      "path": "Commercial-Shoots/image-2.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Commercial-Shoots/image-3.jpg",
+      "alt": "Commercial Shoots Photography - image-3.jpg",
+      "category": "Commercial Shoots",
+      "path": "Commercial-Shoots/image-3.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Commercial-Shoots/image-4.jpg",
+      "alt": "Commercial Shoots Photography - image-4.jpg",
+      "category": "Commercial Shoots",
+      "path": "Commercial-Shoots/image-4.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Commercial-Shoots/image-5.jpg",
+      "alt": "Commercial Shoots Photography - image-5.jpg",
+      "category": "Commercial Shoots",
+      "path": "Commercial-Shoots/image-5.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Commercial-Shoots/image-6.jpg",
+      "alt": "Commercial Shoots Photography - image-6.jpg",
+      "category": "Commercial Shoots",
+      "path": "Commercial-Shoots/image-6.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Commercial-Shoots/image-7.jpg",
+      "alt": "Commercial Shoots Photography - image-7.jpg",
+      "category": "Commercial Shoots",
+      "path": "Commercial-Shoots/image-7.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Commercial-Shoots/image-8.jpg",
+      "alt": "Commercial Shoots Photography - image-8.jpg",
+      "category": "Commercial Shoots",
+      "path": "Commercial-Shoots/image-8.jpg"
+    }
+  ],
+  "Corporate Events": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-1.jpg",
+      "alt": "Corporate Events Photography - image-1.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-1.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-10.jpg",
+      "alt": "Corporate Events Photography - image-10.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-10.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-11.jpg",
+      "alt": "Corporate Events Photography - image-11.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-11.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-12.jpg",
+      "alt": "Corporate Events Photography - image-12.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-12.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-2.jpg",
+      "alt": "Corporate Events Photography - image-2.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-2.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-3.jpg",
+      "alt": "Corporate Events Photography - image-3.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-3.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-4.jpg",
+      "alt": "Corporate Events Photography - image-4.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-4.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-5.jpg",
+      "alt": "Corporate Events Photography - image-5.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-5.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-6.jpg",
+      "alt": "Corporate Events Photography - image-6.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-6.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-7.jpg",
+      "alt": "Corporate Events Photography - image-7.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-7.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-8.jpg",
+      "alt": "Corporate Events Photography - image-8.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-8.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Corporate-Events/image-9.jpg",
+      "alt": "Corporate Events Photography - image-9.jpg",
+      "category": "Corporate Events",
+      "path": "Corporate-Events/image-9.jpg"
+    }
+  ],
+  "Family & Lifestyle": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Family-Lifestyle/image-1.jpg",
+      "alt": "Family & Lifestyle Photography - image-1.jpg",
+      "category": "Family & Lifestyle",
+      "path": "Family-Lifestyle/image-1.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Family-Lifestyle/image-2.jpg",
+      "alt": "Family & Lifestyle Photography - image-2.jpg",
+      "category": "Family & Lifestyle",
+      "path": "Family-Lifestyle/image-2.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Family-Lifestyle/image-3.jpg",
+      "alt": "Family & Lifestyle Photography - image-3.jpg",
+      "category": "Family & Lifestyle",
+      "path": "Family-Lifestyle/image-3.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Family-Lifestyle/image-4.jpg",
+      "alt": "Family & Lifestyle Photography - image-4.jpg",
+      "category": "Family & Lifestyle",
+      "path": "Family-Lifestyle/image-4.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Family-Lifestyle/image-5.jpg",
+      "alt": "Family & Lifestyle Photography - image-5.jpg",
+      "category": "Family & Lifestyle",
+      "path": "Family-Lifestyle/image-5.jpg"
+    }
+  ],
+  "Maternity & Baby": [
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Maternity-Baby/image-1.jpg",
+      "alt": "Maternity & Baby Photography - image-1.jpg",
+      "category": "Maternity & Baby",
+      "path": "Maternity-Baby/image-1.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Maternity-Baby/image-2.jpg",
+      "alt": "Maternity & Baby Photography - image-2.jpg",
+      "category": "Maternity & Baby",
+      "path": "Maternity-Baby/image-2.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Maternity-Baby/image-3.jpg",
+      "alt": "Maternity & Baby Photography - image-3.jpg",
+      "category": "Maternity & Baby",
+      "path": "Maternity-Baby/image-3.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Maternity-Baby/image-4.jpg",
+      "alt": "Maternity & Baby Photography - image-4.jpg",
+      "category": "Maternity & Baby",
+      "path": "Maternity-Baby/image-4.jpg"
+    },
+    {
+      "src": "https://cdn.jsdelivr.net/gh/Nisha16C/wedding-images@main/Maternity-Baby/image-5.jpg",
+      "alt": "Maternity & Baby Photography - image-5.jpg",
+      "category": "Maternity & Baby",
+      "path": "Maternity-Baby/image-5.jpg"
+    }
+  ]
+}

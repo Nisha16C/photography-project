@@ -74,7 +74,7 @@ export default function CameraCursor() {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden select-none">
+    <div className="pointer-events-none fixed inset-0 z-[2147483647] overflow-hidden select-none">
       {/* EXACTLY ONE Unified Camera Cursor */}
       <motion.div
         className="fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 pointer-events-none"

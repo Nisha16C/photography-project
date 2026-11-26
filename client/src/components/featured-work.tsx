@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { PORTFOLIO_CATEGORIES, LOCAL_IMAGES } from "@/lib/constants";
+import { usePortfolio } from "@/hooks/use-portfolio";
 import { Camera, ChevronLeft, ChevronRight, ArrowRight, Sparkles } from "lucide-react";
 
 interface FeaturedItem {
@@ -17,8 +17,10 @@ export default function FeaturedWork() {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
+  const { categories } = usePortfolio();
+
   // Extract top photos across all categories for the slider
-  const featuredItems: FeaturedItem[] = Object.entries(PORTFOLIO_CATEGORIES).flatMap(
+  const featuredItems: FeaturedItem[] = Object.entries(categories).flatMap(
     ([category, items]) => {
       const getSrc = (i: any) => (typeof i === "string" ? i : i?.src || "");
       return items.slice(0, 2).map((item, idx) => ({
@@ -30,15 +32,7 @@ export default function FeaturedWork() {
     }
   );
 
-  // Fallback if no images found
-  const items = featuredItems.length > 0
-    ? featuredItems
-    : (LOCAL_IMAGES.portfolio || []).slice(0, 8).map((img, i) => ({
-        id: `portfolio-${i}`,
-        category: "Featured",
-        src: img.src,
-        alt: img.alt || "Featured Photography",
-      }));
+  const items = featuredItems;
 
   // Update arrow button active states on scroll
   const checkScroll = () => {
@@ -59,7 +53,7 @@ export default function FeaturedWork() {
     });
   };
 
-  // Auto-slide effect from left to right smoothly
+  // Fast auto-slide effect from left to right smoothly
   useEffect(() => {
     if (isPaused) return;
 
@@ -73,7 +67,7 @@ export default function FeaturedWork() {
       } else {
         el.scrollBy({ left: 340, behavior: "smooth" });
       }
-    }, 3200);
+    }, 1600);
 
     return () => clearInterval(timer);
   }, [isPaused]);

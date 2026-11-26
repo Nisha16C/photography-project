@@ -9,6 +9,7 @@ import { Camera } from "lucide-react";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "About Me", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Videos", href: "/videos" },
   { label: "Book Now", href: "/contact" }

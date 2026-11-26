@@ -1,4 +1,5 @@
-import { Switch, Route, Redirect } from "wouter";
+import { Switch, Route, Redirect, useLocation } from "wouter";
+import { AnimatePresence, motion } from "framer-motion";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -16,18 +17,56 @@ import Services from "@/pages/services";
 import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
 
+const pageVariants = {
+  initial: {
+    opacity: 0,
+    y: 18,
+  },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+  exit: {
+    opacity: 0,
+    y: -12,
+    transition: {
+      duration: 0.25,
+      ease: "easeIn",
+    },
+  },
+};
+
 function Router() {
+  const [location] = useLocation();
+  // Strip query parameters for page key so category filter clicks inside /portfolio don't remount the entire page
+  const pageKey = location.split("?")[0];
+
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/about" component={About} />
-      <Route path="/portfolio" component={Portfolio} />
-      <Route path="/videos" component={Videos} />
-      <Route path="/testimonials">{() => <Redirect to="/portfolio" />}</Route>
-      <Route path="/services" component={Services} />
-      <Route path="/contact" component={Contact} />
-      <Route component={NotFound} />
-    </Switch>
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={pageKey}
+        variants={pageVariants}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+        className="w-full flex-1"
+      >
+        <Switch location={location}>
+          <Route path="/" component={Home} />
+          <Route path="/about" component={About} />
+          <Route path="/portfolio" component={Portfolio} />
+          <Route path="/videos" component={Videos} />
+          <Route path="/testimonials">{() => <Redirect to="/portfolio" />}</Route>
+          <Route path="/services" component={Services} />
+          <Route path="/contact" component={Contact} />
+          <Route component={NotFound} />
+        </Switch>
+      </motion.div>
+    </AnimatePresence>
   );
 }
 
@@ -39,7 +78,7 @@ function App() {
         <CameraCursor />
         <div className="min-h-screen flex flex-col">
           <Navigation />
-          <main className="flex-1">
+          <main className="flex-1 flex flex-col">
             <Router />
           </main>
           <Footer />

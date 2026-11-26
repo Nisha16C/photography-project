@@ -206,7 +206,8 @@ export default function Videos() {
       <AnimatePresence>
         {selectedVideo && (
           <motion.div
-            className="fixed inset-0 bg-black/95 backdrop-blur-xl z-[99999] flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 bg-black/95 backdrop-blur-xl z-[99990] flex items-center justify-center p-4 sm:p-6 select-none"
+            style={{ cursor: "none" }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -216,7 +217,7 @@ export default function Videos() {
             {/* Close Button */}
             <button
               onClick={() => setSelectedVideo(null)}
-              className="absolute top-5 right-5 sm:top-7 sm:right-7 z-20 w-12 h-12 rounded-full bg-white/10 hover:bg-[hsl(38,92%,58%)] text-white hover:text-black flex items-center justify-center transition-all cursor-pointer shadow-lg"
+              className="absolute top-5 right-5 sm:top-7 sm:right-7 z-30 w-12 h-12 rounded-full bg-white/10 hover:bg-[hsl(38,92%,58%)] text-white hover:text-black flex items-center justify-center transition-all cursor-pointer shadow-lg"
               aria-label="Close Video Modal"
               data-testid="button-close-modal"
             >
@@ -225,7 +226,8 @@ export default function Videos() {
 
             {/* Modal Content Box */}
             <motion.div
-              className="w-full max-w-5xl rounded-3xl overflow-hidden bg-card border border-[hsl(38,92%,58%)]/30 shadow-[0_20px_70px_rgba(0,0,0,0.95)]"
+              className="w-full max-w-5xl rounded-3xl overflow-hidden bg-card border border-[hsl(38,92%,58%)]/30 shadow-[0_20px_70px_rgba(0,0,0,0.95)] relative z-20"
+              style={{ cursor: "none" }}
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}

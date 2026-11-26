@@ -1,7 +1,8 @@
 import { motion, useMotionValue, useTransform, useAnimation } from "framer-motion";
-import { Mail, Phone, MapPin, Camera, Award, Users } from "lucide-react";
+import { Mail, Phone, MapPin, Camera, Award, Users, Star } from "lucide-react";
 import { PHOTOGRAPHER_INFO, LOCAL_IMAGES } from "@/lib/constants";
 import PROFILE_IMG from "@/assets/images/profile/shared-image.jpg";
+import CounterNumber from "@/components/counter-number";
 
 
 export default function About() {
@@ -95,7 +96,7 @@ export default function About() {
                 variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }}
                 transition={{ duration: 0.6 }}
               >
-                With over 4+ years of experience in wedding and event photography, I specialize in capturing the authentic emotions and beautiful moments that make your special day unforgettable. Based in Satna, Madhya Pradesh, I bring a unique blend of traditional and contemporary styles to every shoot.
+                With over 5+ years of experience in wedding and event photography, I specialize in capturing the authentic emotions and beautiful moments that make your special day unforgettable. Based in Satna, Madhya Pradesh, I bring a unique blend of traditional and contemporary styles to every shoot.
               </motion.p>
               
               <motion.p 
@@ -112,36 +113,48 @@ export default function About() {
                 variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="text-center p-4 bg-gradient-to-br from-card to-muted rounded-lg shadow-lg hover:shadow-xl transition-shadow">
-                  <div className="flex justify-center mb-2">
-                    <Award className="w-6 h-6 text-accent" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-accent" data-testid="stat-weddings">500+</h3>
-                  <p className="text-sm text-muted-foreground">Events Captured</p>
-                </div>
-                <motion.div
-                  className="text-center p-4 bg-gradient-to-br from-card to-muted rounded-lg shadow-lg"
-                  whileHover={{ scale: 1.04, rotateY: 6 }}
+                <motion.div 
+                  className="text-center p-4 glass-gold rounded-xl border border-[hsl(38,92%,58%)]/20 shadow-lg hover:border-[hsl(38,92%,58%)]/50 transition-all"
+                  whileHover={{ scale: 1.04, y: -4 }}
                   transition={{ type: "spring", stiffness: 220 }}
                 >
                   <div className="flex justify-center mb-2">
-                    <Camera className="w-6 h-6 text-accent" />
+                    <Award className="w-6 h-6 text-[hsl(38,92%,58%)]" />
                   </div>
-                  <h3 className="text-2xl font-bold text-accent" data-testid="stat-experience">4+</h3>
-                  <p className="text-sm text-muted-foreground">Years Experience</p>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-[hsl(38,92%,58%)]" data-testid="stat-weddings">
+                    <CounterNumber to={500} suffix="+" />
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground mt-1">Events Captured</p>
                 </motion.div>
+
                 <motion.div
-                  className="text-center p-4 bg-gradient-to-br from-card to-muted rounded-lg shadow-lg"
-                  whileHover={{ scale: 1.04, rotateY: -6 }}
+                  className="text-center p-4 glass-gold rounded-xl border border-[hsl(38,92%,58%)]/20 shadow-lg hover:border-[hsl(38,92%,58%)]/50 transition-all"
+                  whileHover={{ scale: 1.04, y: -4 }}
                   transition={{ type: "spring", stiffness: 220 }}
                 >
                   <div className="flex justify-center mb-2">
-                    <Users className="w-6 h-6 text-accent" />
+                    <Camera className="w-6 h-6 text-[hsl(38,92%,58%)]" />
                   </div>
-                  <h3 className="text-2xl font-bold text-accent" data-testid="stat-clients">200+</h3>
-                  <p className="text-sm text-muted-foreground">Happy Clients</p>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-[hsl(38,92%,58%)]" data-testid="stat-experience">
+                    <CounterNumber to={5} suffix="+" />
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground mt-1">Years Experience</p>
                 </motion.div>
-               </motion.div>
+
+                <motion.div
+                  className="text-center p-4 glass-gold rounded-xl border border-[hsl(38,92%,58%)]/20 shadow-lg hover:border-[hsl(38,92%,58%)]/50 transition-all"
+                  whileHover={{ scale: 1.04, y: -4 }}
+                  transition={{ type: "spring", stiffness: 220 }}
+                >
+                  <div className="flex justify-center mb-2">
+                    <Users className="w-6 h-6 text-[hsl(38,92%,58%)]" />
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-[hsl(38,92%,58%)]" data-testid="stat-clients">
+                    <CounterNumber to={200} suffix="+" />
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground mt-1">Happy Clients</p>
+                </motion.div>
+              </motion.div>
                
               <motion.div 
                 className="space-y-4"

@@ -262,3 +262,78 @@
 * {
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
+
+/* Prevent browser autofill from turning inputs white and unreadable */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #141414 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Ensure form inputs have a consistent solid dark background and bright readable white text */
+input, textarea, select {
+  background-color: #141414 !important;
+  color: #ffffff !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  border-color: hsl(38, 92%, 58%) !important;
+  outline: none !important;
+}
+
+/* Custom dark styling for React DatePicker */
+.react-datepicker {
+  background-color: #141414 !important;
+  border: 1px solid hsla(38, 92%, 58%, 0.3) !important;
+  color: #ffffff !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9) !important;
+  overflow: hidden;
+}
+
+.react-datepicker__header {
+  background-color: #1a1a1a !important;
+  border-bottom: 1px solid hsla(38, 92%, 58%, 0.2) !important;
+  padding-top: 0.75rem !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker-time__header,
+.react-datepicker-year-header,
+.react-datepicker__day-name {
+  color: hsl(38, 92%, 58%) !important;
+  font-family: 'Cinzel', serif !important;
+}
+
+.react-datepicker__day {
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  margin: 0.15rem !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: hsla(38, 92%, 58%, 0.25) !important;
+  color: hsl(38, 92%, 58%) !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background-color: hsl(38, 92%, 58%) !important;
+  color: #000000 !important;
+  font-weight: bold !important;
+}
+
+.react-datepicker__day--disabled {
+  color: #555555 !important;
+}
+

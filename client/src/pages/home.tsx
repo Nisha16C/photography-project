@@ -1,6 +1,9 @@
 import HeroSlideshow from "@/components/hero-slideshow";
+import AnimatedStats from "@/components/animated-stats";
 import FeaturedWork from "@/components/featured-work";
 import WhyChooseUs from "@/components/why-choose-us";
+import ClientExperiences from "@/components/client-experiences";
+import HomeFAQ from "@/components/home-faq";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Camera, Film, BookImage, Sparkles, ArrowRight } from "lucide-react";
@@ -45,6 +48,9 @@ export default function Home() {
   return (
     <div className="pt-16">
       <HeroSlideshow />
+
+      {/* ── Animated Stats Counter Section ───────────── */}
+      <AnimatedStats />
 
       {/* ── Services Section ─────────────────────────── */}
       <section className="py-20 relative overflow-hidden bg-black">
@@ -176,6 +182,12 @@ export default function Home() {
 
       <FeaturedWork />
       <WhyChooseUs />
+
+      {/* ── Client Experiences (Loved By 150+ Couples & Brands) ── */}
+      <ClientExperiences />
+
+      {/* ── Frequently Asked Questions (FAQ) ── */}
+      <HomeFAQ />
 
       {/* ── Book Your Shoot CTA ─── */}
       <div className="bg-black py-16 text-center relative overflow-hidden border-t border-[hsl(38,92%,58%)]/20">

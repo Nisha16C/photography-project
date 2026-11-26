@@ -304,7 +304,7 @@ export default function Contact() {
                                 placeholder="e.g. Rahul Sharma" 
                                 {...field} 
                                 value={field.value || ""}
-                                className="h-11 rounded-xl bg-background/90 border border-border text-foreground placeholder:text-muted-foreground/50 focus-visible:border-[hsl(38,92%,58%)] focus-visible:ring-1 focus-visible:ring-[hsl(38,92%,58%)]/50 transition-all text-sm"
+                                className="h-12 rounded-xl !bg-[#141414] border border-[hsl(38,92%,58%)]/30 !text-white font-medium placeholder:!text-white/45 focus-visible:!bg-[#1a1a1a] focus-visible:border-[hsl(38,92%,58%)] focus-visible:ring-1 focus-visible:ring-[hsl(38,92%,58%)]/50 transition-all text-sm shadow-inner"
                                 data-testid="input-name"
                               />
                             </FormControl>
@@ -326,7 +326,7 @@ export default function Contact() {
                                 placeholder="+91 98765 43210" 
                                 {...field} 
                                 value={field.value || ""}
-                                className="h-11 rounded-xl bg-background/90 border border-border text-foreground placeholder:text-muted-foreground/50 focus-visible:border-[hsl(38,92%,58%)] focus-visible:ring-1 focus-visible:ring-[hsl(38,92%,58%)]/50 transition-all text-sm"
+                                className="h-12 rounded-xl !bg-[#141414] border border-[hsl(38,92%,58%)]/30 !text-white font-medium placeholder:!text-white/45 focus-visible:!bg-[#1a1a1a] focus-visible:border-[hsl(38,92%,58%)] focus-visible:ring-1 focus-visible:ring-[hsl(38,92%,58%)]/50 transition-all text-sm shadow-inner"
                                 data-testid="input-phone"
                               />
                             </FormControl>
@@ -351,7 +351,7 @@ export default function Contact() {
                               placeholder="name@example.com" 
                               {...field} 
                               value={field.value || ""}
-                              className="h-11 rounded-xl bg-background/90 border border-border text-foreground placeholder:text-muted-foreground/50 focus-visible:border-[hsl(38,92%,58%)] focus-visible:ring-1 focus-visible:ring-[hsl(38,92%,58%)]/50 transition-all text-sm"
+                              className="h-12 rounded-xl !bg-[#141414] border border-[hsl(38,92%,58%)]/30 !text-white font-medium placeholder:!text-white/45 focus-visible:!bg-[#1a1a1a] focus-visible:border-[hsl(38,92%,58%)] focus-visible:ring-1 focus-visible:ring-[hsl(38,92%,58%)]/50 transition-all text-sm shadow-inner"
                               data-testid="input-email"
                             />
                           </FormControl>
@@ -376,21 +376,21 @@ export default function Contact() {
                                 value={field.value || ""}
                                 data-testid="select-event-type"
                               >
-                                <SelectTrigger className="h-11 rounded-xl bg-background/90 border border-border text-foreground focus:border-[hsl(38,92%,58%)] focus:ring-1 focus:ring-[hsl(38,92%,58%)]/50 transition-all text-sm">
+                                <SelectTrigger className="h-12 rounded-xl !bg-[#141414] border border-[hsl(38,92%,58%)]/30 !text-white font-medium focus:border-[hsl(38,92%,58%)] focus:ring-1 focus:ring-[hsl(38,92%,58%)]/50 transition-all text-sm">
                                   <SelectValue placeholder="Select event type" />
                                 </SelectTrigger>
-                                <SelectContent className="bg-card border-border text-foreground shadow-2xl">
-                                  <SelectItem value="wedding">Wedding Shoot</SelectItem>
-                                  <SelectItem value="pre-wedding">Pre-Wedding Shoot</SelectItem>
-                                  <SelectItem value="engagement">Engagement Ceremony</SelectItem>
-                                  <SelectItem value="haldi">Haldi Ceremony</SelectItem>
-                                  <SelectItem value="mehndi">Mehndi Celebration</SelectItem>
-                                  <SelectItem value="baby-shower">Baby Shower</SelectItem>
-                                  <SelectItem value="maternity">Maternity Shoot</SelectItem>
-                                  <SelectItem value="newborn">Newborn & Toddler</SelectItem>
-                                  <SelectItem value="family">Family Portrait</SelectItem>
-                                  <SelectItem value="corporate">Corporate Event</SelectItem>
-                                  <SelectItem value="other">Other Event</SelectItem>
+                                <SelectContent className="!bg-[#141414] border border-[hsl(38,92%,58%)]/30 !text-white shadow-2xl">
+                                  <SelectItem value="wedding" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Wedding Shoot</SelectItem>
+                                  <SelectItem value="pre-wedding" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Pre-Wedding Shoot</SelectItem>
+                                  <SelectItem value="engagement" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Engagement Ceremony</SelectItem>
+                                  <SelectItem value="haldi" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Haldi Ceremony</SelectItem>
+                                  <SelectItem value="mehndi" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Mehndi Celebration</SelectItem>
+                                  <SelectItem value="baby-shower" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Baby Shower</SelectItem>
+                                  <SelectItem value="maternity" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Maternity Shoot</SelectItem>
+                                  <SelectItem value="newborn" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Newborn & Toddler</SelectItem>
+                                  <SelectItem value="family" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Family Portrait</SelectItem>
+                                  <SelectItem value="corporate" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Corporate Event</SelectItem>
+                                  <SelectItem value="other" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">Other Event</SelectItem>
                                 </SelectContent>
                               </Select>
                             </FormControl>
@@ -423,10 +423,10 @@ export default function Contact() {
                                       placeholderText="Select date"
                                       dateFormat="dd MMM yyyy"
                                       minDate={new Date()}
-                                      className="h-11 w-full px-4 rounded-xl bg-background/90 border border-border text-foreground placeholder:text-muted-foreground/50 focus:border-[hsl(38,92%,58%)] focus:outline-none focus:ring-1 focus:ring-[hsl(38,92%,58%)]/50 transition-all text-sm"
+                                      className="h-12 w-full px-4 rounded-xl !bg-[#141414] border border-[hsl(38,92%,58%)]/30 !text-white font-medium placeholder:!text-white/45 focus:border-[hsl(38,92%,58%)] focus:outline-none focus:ring-1 focus:ring-[hsl(38,92%,58%)]/50 transition-all text-sm"
                                       data-testid="input-event-date"
                                     />
-                                    <Calendar className="w-4 h-4 text-muted-foreground absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                    <Calendar className="w-4 h-4 text-[hsl(38,92%,58%)] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                                   </div>
                                 )}
                               />
@@ -452,7 +452,7 @@ export default function Contact() {
                                 placeholder="e.g. Satna, Rewa, Jabalpur" 
                                 {...field} 
                                 value={field.value || ""}
-                                className="h-11 rounded-xl bg-background/90 border border-border text-foreground placeholder:text-muted-foreground/50 focus-visible:border-[hsl(38,92%,58%)] focus-visible:ring-1 focus-visible:ring-[hsl(38,92%,58%)]/50 transition-all text-sm"
+                                className="h-12 rounded-xl !bg-[#141414] border border-[hsl(38,92%,58%)]/30 !text-white font-medium placeholder:!text-white/45 focus-visible:!bg-[#1a1a1a] focus-visible:border-[hsl(38,92%,58%)] focus-visible:ring-1 focus-visible:ring-[hsl(38,92%,58%)]/50 transition-all text-sm shadow-inner"
                                 data-testid="input-city"
                               />
                             </FormControl>
@@ -475,14 +475,14 @@ export default function Contact() {
                                 value={field.value || ""}
                                 data-testid="select-budget"
                               >
-                                <SelectTrigger className="h-11 rounded-xl bg-background/90 border border-border text-foreground focus:border-[hsl(38,92%,58%)] focus:ring-1 focus:ring-[hsl(38,92%,58%)]/50 transition-all text-sm">
+                                <SelectTrigger className="h-12 rounded-xl !bg-[#141414] border border-[hsl(38,92%,58%)]/30 !text-white font-medium focus:border-[hsl(38,92%,58%)] focus:ring-1 focus:ring-[hsl(38,92%,58%)]/50 transition-all text-sm">
                                   <SelectValue placeholder="Select budget range" />
                                 </SelectTrigger>
-                                <SelectContent className="bg-card border-border text-foreground shadow-2xl">
-                                  <SelectItem value="10000-25000">₹10,000 – ₹25,000</SelectItem>
-                                  <SelectItem value="25000-50000">₹25,000 – ₹50,000</SelectItem>
-                                  <SelectItem value="50000-100000">₹50,000 – ₹1,00,000</SelectItem>
-                                  <SelectItem value="100000+">₹1,00,000+ (Luxury Complete Coverage)</SelectItem>
+                                <SelectContent className="!bg-[#141414] border border-[hsl(38,92%,58%)]/30 !text-white shadow-2xl">
+                                  <SelectItem value="10000-25000" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">₹10,000 – ₹25,000</SelectItem>
+                                  <SelectItem value="25000-50000" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">₹25,000 – ₹50,000</SelectItem>
+                                  <SelectItem value="50000-100000" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">₹50,000 – ₹1,00,000</SelectItem>
+                                  <SelectItem value="100000+" className="hover:!bg-[hsl(38,92%,58%)]/20 focus:!bg-[hsl(38,92%,58%)]/20 focus:!text-white cursor-pointer">₹1,00,000+ (Luxury Complete Coverage)</SelectItem>
                                 </SelectContent>
                               </Select>
                             </FormControl>
@@ -507,7 +507,7 @@ export default function Contact() {
                               placeholder="Tell us about your ceremony vision, venue, preferred shoot timings, or any questions..."
                               {...field} 
                               value={field.value || ""}
-                              className="rounded-xl bg-background/90 border border-border text-foreground placeholder:text-muted-foreground/50 focus-visible:border-[hsl(38,92%,58%)] focus-visible:ring-1 focus-visible:ring-[hsl(38,92%,58%)]/50 transition-all text-sm resize-none"
+                              className="rounded-xl !bg-[#141414] border border-[hsl(38,92%,58%)]/30 !text-white font-medium placeholder:!text-white/45 focus-visible:!bg-[#1a1a1a] focus-visible:border-[hsl(38,92%,58%)] focus-visible:ring-1 focus-visible:ring-[hsl(38,92%,58%)]/50 transition-all text-sm resize-none shadow-inner"
                               data-testid="textarea-message"
                             />
                           </FormControl>
