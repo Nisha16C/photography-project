@@ -1,131 +1,246 @@
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
-import { Star, Quote, PenTool } from "lucide-react";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { LOCAL_IMAGES } from "@/lib/constants";
-import type { Testimonial } from "@shared/schema";
-import ReviewDialog from "@/components/review-dialog";
+
+const testimonialData = [
+  {
+    id: "1",
+    clientName: "Priya & Rahul",
+    eventType: "Wedding",
+    rating: 5,
+    body: "Himanshu captured our wedding beautifully! Every photo tells a story and the emotions are so genuine. His professionalism and attention to detail made our special day even more memorable.",
+    clientImage: LOCAL_IMAGES.testimonials[0],
+    location: "Satna, MP"
+  },
+  {
+    id: "2",
+    clientName: "Sneha Sharma", 
+    eventType: "Baby Shower",
+    rating: 5,
+    body: "Amazing work on our baby shower! Himanshu made everyone feel comfortable and captured such natural, beautiful moments. The photos are absolutely perfect and we'll treasure them forever.",
+    clientImage: LOCAL_IMAGES.testimonials[1],
+    location: "Rewa, MP"
+  },
+  {
+    id: "3",
+    clientName: "Anjali & Vikash",
+    eventType: "Pre-Wedding", 
+    rating: 5,
+    body: "Our pre-wedding shoot was absolutely magical! Himanshu's creative vision and guidance helped us feel relaxed and natural. The locations and lighting were perfect.",
+    clientImage: LOCAL_IMAGES.testimonials[2],
+    location: "Jabalpur, MP"
+  },
+  {
+    id: "4",
+    clientName: "Kavya Singh",
+    eventType: "Family Portrait",
+    rating: 5,
+    body: "Himanshu has an incredible eye for capturing family dynamics. Our family portrait session was fun and the results exceeded our expectations. Highly recommended!",
+    clientImage: LOCAL_IMAGES.testimonials[3],
+    location: "Bhopal, MP"
+  }
+];
 
 export default function TestimonialsPage() {
-  const { data: testimonials, isLoading, isError } = useQuery({
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Auto-slide functionality
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % testimonialData.length);
+    }, 6000);
+    
+    return () => clearInterval(timer);
+  }, []);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % testimonialData.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + testimonialData.length) % testimonialData.length);
+  };
+
+  const { data: apiTestimonials, isLoading } = useQuery({
     queryKey: ["/api/testimonials"],
     queryFn: api.testimonials.getAll,
   });
 
-  // Guard: ensure it's always a real array even if server returns error object
-  const validTestimonials = Array.isArray(testimonials) ? testimonials : [];
-
   return (
-    <div className="pt-24 min-h-screen bg-black text-white relative overflow-hidden">
-      <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/10 via-black to-black" />
-
-      {/* Hero / Header Section */}
-      <section className="pb-20 relative">
+    <div className="pt-16">
+      {/* Hero Section */}
+      <section className="py-16 bg-gradient-to-br from-primary/5 to-accent/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-24"
-            initial={{ opacity: 0, y: 30 }}
+          <motion.div 
+            className="text-center mb-12"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
           >
-            {/* <h2 className="text-4xl md:text-5xl font-light text-blue-300 mb-4 opacity-80" style={{ fontFamily: "'Tangerine', cursive" }}>
-              Love Notes
-            </h2> */}
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-8 text-white tracking-tight leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Stories of <span className="gradient-text-gold">Connection</span>
+            <h1 className="text-3xl sm:text-4xl font-playfair font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent" data-testid="testimonials-page-title">
+              Client Testimonials
             </h1>
-            <div className="w-1 h-20 bg-gradient-to-b from-blue-500/50 to-transparent mx-auto rounded-full mb-8" />
-
-            {/* Write Review Button - Elegant Stlye */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-            >
-              <ReviewDialog>
-                <Button variant="outline" className="group text-lg px-8 py-6 rounded-full border-blue-500/30 text-blue-300 hover:text-white hover:bg-blue-600/20 hover:border-blue-500 transition-all duration-500 backdrop-blur-sm">
-                  <PenTool className="w-4 h-4 mr-3 group-hover:rotate-12 transition-transform duration-500" />
-                  <span className="font-light tracking-wide">Share Your Story</span>
-                </Button>
-              </ReviewDialog>
-            </motion.div>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto" data-testid="testimonials-page-subtitle">
+              Read what our wonderful clients have to say about their photography experience with us.
+            </p>
           </motion.div>
+        </div>
+      </section>
 
-          {/* 2-Column Grid Layout */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24 max-w-6xl mx-auto">
-            {isLoading ? (
-              Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="flex flex-col items-center gap-6 animate-pulse opacity-50">
-                  <div className="w-32 h-32 rounded-full bg-gray-800" />
-                  <div className="w-full h-32 bg-gray-800/50 rounded-lg" />
-                </div>
-              ))
-            ) : isError || validTestimonials.length === 0 ? (
-              <div className="col-span-2 text-center py-20">
-                <Quote className="w-16 h-16 text-white/10 mx-auto mb-4" />
-                <p className="text-white/40 text-lg font-cormorant italic">
-                  {isError ? "Unable to load stories right now. Please try again later." : "No stories yet — be the first to share yours!"}
-                </p>
-                <div className="mt-6">
-                  <ReviewDialog>
-                    <Button className="btn-gold px-8 py-3 rounded-full text-sm font-semibold">
-                      Write a Review
-                    </Button>
-                  </ReviewDialog>
-                </div>
-              </div>
-            ) : (
-              validTestimonials.map((testimonial: Testimonial, index: number) => (
-                <motion.div
-                  key={testimonial.id}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: index * 0.1, ease: "easeOut" }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  className="flex flex-col items-center text-center group"
-                >
-                  {/* Image with Glow */}
-                  <div className="relative mb-8">
-                    <div className="absolute inset-0 bg-[hsl(38,92%,58%)] rounded-full blur-2xl opacity-10 group-hover:opacity-25 transition-opacity duration-700" />
-                    <div className="w-32 h-32 rounded-full p-1.5 border border-white/10 relative z-10 backdrop-blur-sm group-hover:scale-105 transition-transform duration-700">
-                      <img
-                        src={testimonial.clientImage || LOCAL_IMAGES.testimonials[index % LOCAL_IMAGES.testimonials.length]}
-                        alt={testimonial.clientName}
-                        className="w-full h-full rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
-                      />
+      {/* Featured Testimonial Slider */}
+      <section className="py-16 bg-background">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide}
+                className="bg-gradient-to-br from-card to-muted p-8 rounded-2xl shadow-xl"
+                initial={{ opacity: 0, x: 100 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -100 }}
+                transition={{ duration: 0.5 }}
+                data-testid={`featured-testimonial-${currentSlide}`}
+              >
+                <div className="flex flex-col md:flex-row items-center gap-8">
+                  <div className="flex-shrink-0">
+                    <img 
+                      src={testimonialData[currentSlide].clientImage}
+                      alt={testimonialData[currentSlide].clientName}
+                      className="w-24 h-24 rounded-full object-cover shadow-lg"
+                      data-testid={`featured-client-image-${currentSlide}`}
+                    />
+                  </div>
+                  <div className="flex-1 text-center md:text-left">
+                    <div className="flex justify-center md:justify-start mb-4">
+                      {Array.from({ length: testimonialData[currentSlide].rating }).map((_, i) => (
+                        <Star key={i} className="w-5 h-5 text-accent fill-current" />
+                      ))}
+                    </div>
+                    <p className="text-lg text-muted-foreground mb-4 italic" data-testid={`featured-testimonial-body-${currentSlide}`}>
+                      "{testimonialData[currentSlide].body}"
+                    </p>
+                    <div>
+                      <h4 className="font-semibold text-primary" data-testid={`featured-client-name-${currentSlide}`}>
+                        {testimonialData[currentSlide].clientName}
+                      </h4>
+                      <p className="text-sm text-muted-foreground" data-testid={`featured-event-type-${currentSlide}`}>
+                        {testimonialData[currentSlide].eventType} • {testimonialData[currentSlide].location}
+                      </p>
                     </div>
                   </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
 
-                  {/* Rating */}
-                  <div className="flex items-center gap-1 mb-6 justify-center">
-                    {Array.from({ length: testimonial.rating }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-[hsl(38,92%,58%)] fill-current" />
-                    ))}
+            {/* Navigation Buttons */}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={prevSlide}
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-card/80 hover:bg-card shadow-lg"
+              data-testid="button-prev-testimonial"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </Button>
+            <Button
+              variant="ghost" 
+              size="icon"
+              onClick={nextSlide}
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-card/80 hover:bg-card shadow-lg"
+              data-testid="button-next-testimonial"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </Button>
+
+            {/* Slide Indicators */}
+            <div className="flex justify-center mt-6 space-x-2">
+              {testimonialData.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentSlide(index)}
+                  className={`w-3 h-3 rounded-full transition-colors ${
+                    index === currentSlide ? 'bg-accent' : 'bg-muted-foreground/30'
+                  }`}
+                  data-testid={`testimonial-indicator-${index}`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* All Testimonials Grid */}
+      <section className="py-16 bg-muted/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            className="text-center mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-2xl sm:text-3xl font-playfair font-bold mb-4" data-testid="all-testimonials-title">
+              More Happy Clients
+            </h2>
+          </motion.div>
+          
+          {isLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <Skeleton key={i} className="h-64 rounded-lg" />
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {apiTestimonials?.map((testimonial, index) => (
+                <motion.div
+                  key={testimonial.id}
+                  className="bg-card rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow duration-300"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  data-testid={`grid-testimonial-${index}`}
+                >
+                  <div className="flex items-center mb-4">
+                    <div className="flex text-accent">
+                      {Array.from({ length: testimonial.rating }).map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-current" />
+                      ))}
+                    </div>
                   </div>
-
-                  {/* Text */}
-                  <div className="relative mb-6 px-4 w-full">
-                    <Quote className="absolute -top-4 -left-2 w-8 h-8 text-white/5 rotate-180" />
-                    <p className="text-xl text-gray-200 leading-relaxed font-light relative z-10 break-words"
-                      style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                      "{testimonial.body}"
-                    </p>
-                  </div>
-
-                  {/* Client Info */}
-                  <div className="w-full px-4">
-                    <h4 className="text-lg font-bold text-white mb-1 break-words" style={{ fontFamily: "'Playfair Display', serif" }}>
-                      {testimonial.clientName}
-                    </h4>
-                    <p className="text-xs text-blue-300 font-medium uppercase tracking-[0.2em] opacity-80">
-                      {testimonial.eventType}
-                    </p>
+                  
+                  <p className="text-muted-foreground mb-4 text-sm" data-testid={`grid-testimonial-body-${index}`}>
+                    "{testimonial.body}"
+                  </p>
+                  
+                  <div className="flex items-center">
+                    {testimonial.clientImage && (
+                      <img 
+                        src={testimonial.clientImage}
+                        alt={testimonial.clientName}
+                        className="w-10 h-10 rounded-full mr-3 object-cover"
+                        data-testid={`grid-testimonial-image-${index}`}
+                      />
+                    )}
+                    <div>
+                      <h4 className="font-semibold text-sm" data-testid={`grid-testimonial-name-${index}`}>
+                        {testimonial.clientName}
+                      </h4>
+                      <p className="text-xs text-muted-foreground" data-testid={`grid-testimonial-event-${index}`}>
+                        {testimonial.eventType}
+                      </p>
+                    </div>
                   </div>
                 </motion.div>
-              ))
-            )}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>

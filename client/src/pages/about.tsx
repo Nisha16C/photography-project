@@ -2,8 +2,6 @@ import { motion, useMotionValue, useTransform, useAnimation } from "framer-motio
 import { Mail, Phone, MapPin, Camera, Award, Users } from "lucide-react";
 import { PHOTOGRAPHER_INFO, LOCAL_IMAGES } from "@/lib/constants";
 import PROFILE_IMG from "@/assets/images/profile/shared-image.jpg";
-import { useEffect, useState } from "react";
-import CountUp from "react-countup";
 
 
 export default function About() {
@@ -16,18 +14,6 @@ export default function About() {
 
   // Stagger controls for sections
   const controls = useAnimation();
-
-  // State for count-up animation
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  // Start count animation after 5 seconds
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setHasAnimated(true);
-    }, 1000); // 2 seconds delay
-
-    return () => clearTimeout(timer);
-  }, []);
 
   const onMouseMoveContainer = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = (e.currentTarget as HTMLDivElement).getBoundingClientRect();
@@ -45,88 +31,9 @@ export default function About() {
   return (
     <div className="pt-16">
       {/* Hero Section */}
-      <section className="pt-1 bg-gradient-to-br from-primary/5 to-accent/10">
+      <section className="py-16 bg-gradient-to-br from-primary/5 to-accent/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mt-2">
-            <motion.div
-              className="grid grid-cols-1 md:grid-cols-3 gap-6"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="text-center p-6 bg-gradient-to-br from-card to-muted rounded-lg shadow-lg hover:shadow-xl transition-shadow">
-                <motion.div
-                  className="flex justify-center mb-3"
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <Award className="w-8 h-8 text-accent" />
-                </motion.div>
-                <h3 className="text-3xl font-bold text-accent mb-2" data-testid="stat-weddings">
-                  {hasAnimated ? (
-                    <CountUp
-                      start={0}
-                      end={100}
-                      duration={2.5}
-                      separator=""
-                      suffix="+"
-                      useEasing={true}
-                    />
-                  ) : "0+"}
-                </h3>
-                <p className="text-muted-foreground">Events Captured</p>
-              </div>
-
-              <motion.div
-                className="text-center p-6 bg-gradient-to-br from-card to-muted rounded-lg shadow-lg hover:shadow-xl transition-shadow"
-                whileHover={{ scale: 1.04, rotateY: 6 }}
-                transition={{ type: "spring", stiffness: 220 }}
-              >
-                <div className="flex justify-center mb-3">
-                  <Camera className="w-8 h-8 text-accent" />
-                </div>
-                <h3 className="text-3xl font-bold text-accent mb-2" data-testid="stat-experience">
-                  {hasAnimated ? (
-                    <CountUp
-                      start={0}
-                      end={4}
-                      duration={2}
-                      separator=""
-                      suffix="+"
-                      useEasing={true}
-                      decimals={0}
-                    />
-                  ) : "0+"}
-                </h3>
-                <p className="text-muted-foreground">Years Experience</p>
-              </motion.div>
-
-              <motion.div
-                className="text-center p-6 bg-gradient-to-br from-card to-muted rounded-lg shadow-lg hover:shadow-xl transition-shadow"
-                whileHover={{ scale: 1.04, rotateY: -6 }}
-                transition={{ type: "spring", stiffness: 220 }}
-              >
-                <div className="flex justify-center mb-3">
-                  <Users className="w-8 h-8 text-accent" />
-                </div>
-                <h3 className="text-3xl font-bold text-accent mb-2" data-testid="stat-clients">
-                  {hasAnimated ? (
-                    <CountUp
-                      start={0}
-                      end={100}
-                      duration={2.5}
-                      separator=""
-                      suffix="+"
-                      useEasing={true}
-                    />
-                  ) : "0+"}
-                </h3>
-                <p className="text-muted-foreground">Happy Clients</p>
-              </motion.div>
-            </motion.div>
-          </div>
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50, scale: 0.95 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -164,7 +71,7 @@ export default function About() {
                 <Camera className="w-6 h-6 text-accent-foreground" />
               </motion.div>
             </motion.div>
-
+            
             <motion.div
               initial="hidden"
               animate="show"
@@ -172,37 +79,71 @@ export default function About() {
                 hidden: {},
                 show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } }
               }}
-              className="flex flex-col justify-center"
             >
-              <motion.h1
-                className="text-3xl sm:text-4xl pb-2 py-2 lg:text-5xl font-playfair font-bold mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent"
+              <motion.h1 
+                className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-bold mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent" 
                 data-testid="about-title"
                 variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
                 transition={{ duration: 0.6 }}
-                style={{ fontFamily: "'Great Vibes', cursive" }}
               >
                 Meet {PHOTOGRAPHER_INFO.name}
               </motion.h1>
-
-              <motion.p
-                className="text-lg text-muted-foreground mb-6 leading-relaxed"
+              
+              <motion.p 
+                className="text-lg text-muted-foreground mb-6 leading-relaxed" 
                 data-testid="about-description-1"
                 variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }}
                 transition={{ duration: 0.6 }}
               >
                 With over 4+ years of experience in wedding and event photography, I specialize in capturing the authentic emotions and beautiful moments that make your special day unforgettable. Based in Satna, Madhya Pradesh, I bring a unique blend of traditional and contemporary styles to every shoot.
               </motion.p>
-
-              <motion.p
-                className="text-lg text-muted-foreground mb-8 leading-relaxed"
+              
+              <motion.p 
+                className="text-lg text-muted-foreground mb-8 leading-relaxed" 
                 data-testid="about-description-2"
                 variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }}
                 transition={{ duration: 0.6 }}
               >
                 My passion lies in storytelling through photography - whether it's the nervous excitement before a ceremony, the joy of a family celebration, or the intimate moments between couples. Every image I capture is crafted to preserve the emotions and memories that matter most.
               </motion.p>
-
-              <motion.div
+              
+              <motion.div 
+                className="grid grid-cols-3 gap-4 mb-8"
+                variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
+                transition={{ duration: 0.6 }}
+              >
+                <div className="text-center p-4 bg-gradient-to-br from-card to-muted rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+                  <div className="flex justify-center mb-2">
+                    <Award className="w-6 h-6 text-accent" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-accent" data-testid="stat-weddings">500+</h3>
+                  <p className="text-sm text-muted-foreground">Events Captured</p>
+                </div>
+                <motion.div
+                  className="text-center p-4 bg-gradient-to-br from-card to-muted rounded-lg shadow-lg"
+                  whileHover={{ scale: 1.04, rotateY: 6 }}
+                  transition={{ type: "spring", stiffness: 220 }}
+                >
+                  <div className="flex justify-center mb-2">
+                    <Camera className="w-6 h-6 text-accent" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-accent" data-testid="stat-experience">4+</h3>
+                  <p className="text-sm text-muted-foreground">Years Experience</p>
+                </motion.div>
+                <motion.div
+                  className="text-center p-4 bg-gradient-to-br from-card to-muted rounded-lg shadow-lg"
+                  whileHover={{ scale: 1.04, rotateY: -6 }}
+                  transition={{ type: "spring", stiffness: 220 }}
+                >
+                  <div className="flex justify-center mb-2">
+                    <Users className="w-6 h-6 text-accent" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-accent" data-testid="stat-clients">200+</h3>
+                  <p className="text-sm text-muted-foreground">Happy Clients</p>
+                </motion.div>
+               </motion.div>
+               
+              <motion.div 
                 className="space-y-4"
                 variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }}
                 transition={{ duration: 0.6 }}
@@ -231,233 +172,47 @@ export default function About() {
               </motion.div>
             </motion.div>
           </div>
-
         </div>
       </section>
 
       {/* Specialties Section */}
-      <section className="py-24 relative overflow-hidden bg-black">
-        {/* Animated Blue Background Grid */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {/* Grid Pattern */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e3a8a15_1px,transparent_1px),linear-gradient(to_bottom,#1e3a8a15_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-
-          {/* Glowing Blue Orbs */}
-          <motion.div
-            className="absolute top-20 left-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"
-            animate={{
-              scale: [1, 1.3, 1],
-              opacity: [0.2, 0.4, 0.2],
-              x: [0, 50, 0],
-              y: [0, 30, 0],
-            }}
-            transition={{
-              duration: 12,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-          <motion.div
-            className="absolute bottom-10 right-20 w-[500px] h-[500px] bg-cyan-500/15 rounded-full blur-3xl"
-            animate={{
-              scale: [1.2, 1, 1.2],
-              opacity: [0.15, 0.3, 0.15],
-              x: [0, -40, 0],
-              y: [0, -50, 0],
-            }}
-            transition={{
-              duration: 15,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-          <motion.div
-            className="absolute top-1/2 left-1/2 w-64 h-64 bg-blue-400/10 rounded-full blur-3xl"
-            animate={{
-              scale: [1, 1.5, 1],
-              opacity: [0.1, 0.25, 0.1],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Header */}
-          <motion.div
-            className="text-center mb-20"
+      <section className="py-16 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            className="text-center mb-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <motion.h2
-              className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 pb-2  bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              Our Signature Styles
-            </motion.h2>
-            <motion.p
-              className="text-blue-200/80 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              viewport={{ once: true }}
-            >
-              Discover our unique approach to wedding storytelling - where luxury meets artistry to create timeless memories.
-            </motion.p>
+            <h2 className="text-2xl sm:text-3xl font-playfair font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              Photography Specialties
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              Discover the diverse range of photography services I offer to capture your most precious moments.
+            </p>
           </motion.div>
-
-          {/* Diagonal Timeline Layout */}
-          <div className="relative">
-            {/* Central Connecting Line */}
-            <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-blue-500/50 to-transparent transform -translate-x-1/2" />
-
-            <div className="space-y-16 lg:space-y-24">
-              {PHOTOGRAPHER_INFO.specialties.map((specialty, index) => {
-                const isEven = index % 2 === 0;
-
-                return (
-                  <motion.div
-                    key={specialty}
-                    className={`relative flex flex-col lg:flex-row items-center gap-8 ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}
-                    initial={{ opacity: 0, x: isEven ? -100 : 100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.8, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    data-testid={`specialty-${index}`}
-                  >
-                    {/* Content Side */}
-                    <div className={`flex-1 ${isEven ? 'lg:text-right lg:pr-12' : 'lg:text-left lg:pl-12'}`}>
-                      <motion.div
-                        className="group relative inline-block"
-                        whileHover={{ scale: 1.02 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <motion.h3
-                          className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 text-white relative inline-block"
-                          style={{ fontFamily: "'Playfair Display', serif" }}
-                          whileHover={{
-                            textShadow: "0 0 20px rgba(59, 130, 246, 0.5)",
-                          }}
-                        >
-                          {specialty}
-                          <motion.span
-                            className="absolute -bottom-2 left-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-400"
-                            initial={{ width: 0 }}
-                            whileInView={{ width: "100%" }}
-                            transition={{ duration: 0.8, delay: 0.3 }}
-                            viewport={{ once: true }}
-                          />
-                        </motion.h3>
-
-                        <motion.p
-                          className="text-blue-200/70 text-base sm:text-lg leading-relaxed max-w-md mx-auto lg:mx-0"
-                          style={{ fontFamily: "'Inter', sans-serif" }}
-                          initial={{ opacity: 0 }}
-                          whileInView={{ opacity: 1 }}
-                          transition={{ duration: 0.6, delay: 0.4 }}
-                          viewport={{ once: true }}
-                        >
-                          Professional {specialty.toLowerCase()} services with attention to detail and creative storytelling that captures every precious moment.
-                        </motion.p>
-                      </motion.div>
-                    </div>
-
-                    {/* Center Icon */}
-                    <div className="relative flex-shrink-0">
-                      <motion.div
-                        className="relative w-24 h-24 lg:w-32 lg:h-32"
-                        whileHover={{ rotate: 360, scale: 1.1 }}
-                        transition={{ duration: 0.6 }}
-                      >
-                        {/* Outer Glow Ring */}
-                        <motion.div
-                          className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 opacity-20 blur-xl"
-                          animate={{
-                            scale: [1, 1.2, 1],
-                            opacity: [0.2, 0.4, 0.2],
-                          }}
-                          transition={{
-                            duration: 3,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                          }}
-                        />
-
-                        {/* Middle Ring */}
-                        <div className="absolute inset-2 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 p-[2px]">
-                          <div className="w-full h-full rounded-full bg-black flex items-center justify-center">
-                            {/* Inner Icon Circle */}
-                            <motion.div
-                              className="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center"
-                              whileHover={{ scale: 1.1 }}
-                            >
-                              <Camera className="w-8 h-8 lg:w-10 lg:h-10 text-black" strokeWidth={2.5} />
-                            </motion.div>
-                          </div>
-                        </div>
-
-                        {/* Rotating Border */}
-                        <motion.div
-                          className="absolute inset-0 rounded-full"
-                          style={{
-                            background: "conic-gradient(from 0deg, transparent, #3b82f6, transparent)",
-                          }}
-                          animate={{ rotate: 360 }}
-                          transition={{
-                            duration: 4,
-                            repeat: Infinity,
-                            ease: "linear"
-                          }}
-                        />
-                      </motion.div>
-
-                      {/* Connecting Line to Center */}
-                      <motion.div
-                        className={`hidden lg:block absolute top-1/2 ${isEven ? 'left-full' : 'right-full'} w-12 h-0.5 bg-gradient-to-r ${isEven ? 'from-blue-500/50 to-transparent' : 'from-transparent to-blue-500/50'}`}
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        transition={{ duration: 0.6, delay: 0.5 }}
-                        viewport={{ once: true }}
-                      />
-                    </div>
-
-                    {/* Number Badge */}
-                    <div className={`flex-1 ${isEven ? 'lg:text-left lg:pl-12' : 'lg:text-right lg:pr-12'}`}>
-                      <motion.div
-                        className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-blue-600/20 to-cyan-500/20 border-2 border-blue-500/30"
-                        initial={{ scale: 0, rotate: -180 }}
-                        whileInView={{ scale: 1, rotate: 0 }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 200,
-                          delay: 0.6
-                        }}
-                        viewport={{ once: true }}
-                        whileHover={{
-                          scale: 1.2,
-                          borderColor: "rgba(59, 130, 246, 0.8)",
-                          boxShadow: "0 0 20px rgba(59, 130, 246, 0.4)"
-                        }}
-                      >
-                        <span className="text-2xl font-bold bg-gradient-to-br from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                      </motion.div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {PHOTOGRAPHER_INFO.specialties.map((specialty, index) => (
+              <motion.div
+                key={specialty}
+                className="bg-gradient-to-br from-card to-muted p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                data-testid={`specialty-${index}`}
+              >
+                <div className="flex items-center justify-center w-12 h-12 bg-accent rounded-lg mb-4">
+                  <Camera className="w-6 h-6 text-accent-foreground" />
+                </div>
+                <h3 className="text-lg font-semibold mb-2">{specialty}</h3>
+                <p className="text-sm text-muted-foreground">
+                  Professional {specialty.toLowerCase()} services with attention to detail and creative storytelling.
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

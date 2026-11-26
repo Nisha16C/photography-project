@@ -1,4 +1,4 @@
-import {
+import { 
   type Category, type Photo, type Service, type Testimonial, type Contact,
   type InsertCategory, type InsertPhoto, type InsertService, type InsertTestimonial, type InsertContact
 } from "@shared/schema";
@@ -56,14 +56,7 @@ export class MemStorage implements IStorage {
 
     categoryData.forEach(cat => {
       const id = randomUUID();
-      const category: Category = {
-        ...cat,
-        id,
-        description: cat.description ?? null,
-        coverImage: cat.coverImage ?? null,
-        order: cat.order ?? 0
-      };
-      this.categories.set(id, category);
+      this.categories.set(id, { ...cat, id });
     });
 
     // Seed services
@@ -72,12 +65,12 @@ export class MemStorage implements IStorage {
         title: "Complete Wedding",
         slug: "complete-wedding",
         description: "Full wedding coverage from pre-wedding to reception",
-        basePrice: 50000,
+        basePrice: 45000,
         features: [
           "Pre-wedding shoot",
-          "Haldi & Mehndi coverage",
+          "Haldi & Mehndi coverage", 
           "Wedding ceremony & reception",
-          "300+ edited photos",
+          "500+ edited photos",
           "Online gallery & USB drive"
         ],
         isPopular: true,
@@ -85,9 +78,9 @@ export class MemStorage implements IStorage {
       },
       {
         title: "Pre-Wedding Shoot",
-        slug: "pre-wedding-shoot",
+        slug: "pre-wedding-shoot", 
         description: "Romantic couple photography session",
-        basePrice: 20000,
+        basePrice: 15000,
         features: [
           "4-6 hour photo session",
           "Multiple location options",
@@ -101,10 +94,10 @@ export class MemStorage implements IStorage {
         title: "Family & Events",
         slug: "family-events",
         description: "Family portraits and special events",
-        basePrice: 15000,
+        basePrice: 12000,
         features: [
           "Baby shower coverage",
-          "Maternity shoots",
+          "Maternity shoots", 
           "Family portraits",
           "Corporate events",
           "Flexible packages"
@@ -115,14 +108,7 @@ export class MemStorage implements IStorage {
 
     serviceData.forEach(service => {
       const id = randomUUID();
-      const serviceObj: Service = {
-        ...service,
-        id,
-        features: service.features ? service.features as unknown as string[] : null,
-        isPopular: service.isPopular ?? false,
-        order: service.order ?? 0
-      };
-      this.services.set(id, serviceObj);
+      this.services.set(id, { ...service, id });
     });
 
     // Seed testimonials
@@ -136,7 +122,7 @@ export class MemStorage implements IStorage {
         isApproved: true
       },
       {
-        clientName: "Sneha Sharma",
+        clientName: "Sneha Sharma", 
         eventType: "Baby Shower",
         rating: 5,
         body: "Amazing work on our baby shower! Himanshu made everyone feel comfortable and captured such natural, beautiful moments. The photos are absolutely perfect and we'll treasure them forever.",
@@ -145,7 +131,7 @@ export class MemStorage implements IStorage {
       },
       {
         clientName: "Anjali & Vikash",
-        eventType: "Pre-Wedding",
+        eventType: "Pre-Wedding", 
         rating: 5,
         body: "Our pre-wedding shoot was absolutely magical! Himanshu's creative vision and guidance helped us feel relaxed and natural. The locations and lighting were perfect.",
         clientImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100",
@@ -155,22 +141,17 @@ export class MemStorage implements IStorage {
 
     testimonialData.forEach(testimonial => {
       const id = randomUUID();
-      const testimonialObj: Testimonial = {
-        ...testimonial,
-        id,
-        createdAt: new Date(),
-        eventDate: testimonial.eventDate || null,
-        location: testimonial.location || null,
-        clientImage: testimonial.clientImage || null,
-        isApproved: testimonial.isApproved ?? true
-      };
-      this.testimonials.set(id, testimonialObj);
+      this.testimonials.set(id, { 
+        ...testimonial, 
+        id, 
+        createdAt: new Date()
+      });
     });
   }
 
   // Categories
   async getCategories(): Promise<Category[]> {
-    return Array.from(this.categories.values()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    return Array.from(this.categories.values()).sort((a, b) => a.order - b.order);
   }
 
   async getCategoryBySlug(slug: string): Promise<Category | undefined> {
@@ -179,13 +160,7 @@ export class MemStorage implements IStorage {
 
   async createCategory(insertCategory: InsertCategory): Promise<Category> {
     const id = randomUUID();
-    const category: Category = {
-      ...insertCategory,
-      id,
-      coverImage: insertCategory.coverImage || null,
-      description: insertCategory.description || null,
-      order: insertCategory.order ?? 0
-    };
+    const category: Category = { ...insertCategory, id };
     this.categories.set(id, category);
     return category;
   }
@@ -193,16 +168,16 @@ export class MemStorage implements IStorage {
   // Photos
   async getPhotos(categoryId?: string, featured?: boolean): Promise<Photo[]> {
     let photos = Array.from(this.photos.values());
-
+    
     if (categoryId) {
       photos = photos.filter(photo => photo.category === categoryId);
     }
-
+    
     if (featured !== undefined) {
       photos = photos.filter(photo => photo.isFeatured === featured);
     }
-
-    return photos.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    
+    return photos.sort((a, b) => a.order - b.order);
   }
 
   async getPhotoById(id: string): Promise<Photo | undefined> {
@@ -211,14 +186,10 @@ export class MemStorage implements IStorage {
 
   async createPhoto(insertPhoto: InsertPhoto): Promise<Photo> {
     const id = randomUUID();
-    const photo: Photo = {
-      ...insertPhoto,
-      id,
-      createdAt: new Date(),
-      caption: insertPhoto.caption || null,
-      category: insertPhoto.category || null,
-      isFeatured: insertPhoto.isFeatured ?? false,
-      order: insertPhoto.order ?? 0
+    const photo: Photo = { 
+      ...insertPhoto, 
+      id, 
+      createdAt: new Date()
     };
     this.photos.set(id, photo);
     return photo;
@@ -226,7 +197,7 @@ export class MemStorage implements IStorage {
 
   // Services
   async getServices(): Promise<Service[]> {
-    return Array.from(this.services.values()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    return Array.from(this.services.values()).sort((a, b) => a.order - b.order);
   }
 
   async getServiceBySlug(slug: string): Promise<Service | undefined> {
@@ -235,13 +206,7 @@ export class MemStorage implements IStorage {
 
   async createService(insertService: InsertService): Promise<Service> {
     const id = randomUUID();
-    const service: Service = {
-      ...insertService,
-      id,
-      features: insertService.features ? [...insertService.features] : null,
-      isPopular: insertService.isPopular ?? false,
-      order: insertService.order ?? 0
-    };
+    const service: Service = { ...insertService, id };
     this.services.set(id, service);
     return service;
   }
@@ -249,26 +214,22 @@ export class MemStorage implements IStorage {
   // Testimonials
   async getTestimonials(approved?: boolean): Promise<Testimonial[]> {
     let testimonials = Array.from(this.testimonials.values());
-
+    
     if (approved !== undefined) {
       testimonials = testimonials.filter(testimonial => testimonial.isApproved === approved);
     }
-
-    return testimonials.sort((a, b) =>
+    
+    return testimonials.sort((a, b) => 
       new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
     );
   }
 
   async createTestimonial(insertTestimonial: InsertTestimonial): Promise<Testimonial> {
     const id = randomUUID();
-    const testimonial: Testimonial = {
-      ...insertTestimonial,
-      id,
-      createdAt: new Date(),
-      eventDate: insertTestimonial.eventDate || null,
-      location: insertTestimonial.location || null,
-      clientImage: insertTestimonial.clientImage || null,
-      isApproved: insertTestimonial.isApproved ?? true
+    const testimonial: Testimonial = { 
+      ...insertTestimonial, 
+      id, 
+      createdAt: new Date()
     };
     this.testimonials.set(id, testimonial);
     return testimonial;
@@ -276,214 +237,22 @@ export class MemStorage implements IStorage {
 
   // Contacts
   async getContacts(): Promise<Contact[]> {
-    return Array.from(this.contacts.values()).sort((a, b) =>
+    return Array.from(this.contacts.values()).sort((a, b) => 
       new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
     );
   }
 
   async createContact(insertContact: InsertContact): Promise<Contact> {
     const id = randomUUID();
-    const contact: Contact = {
-      ...insertContact,
-      id,
+    const contact: Contact = { 
+      ...insertContact, 
+      id, 
       status: "new",
-      createdAt: new Date(),
-      eventDate: insertContact.eventDate || null,
-      city: insertContact.city || null,
-      budget: insertContact.budget || null,
-      message: insertContact.message || null
+      createdAt: new Date()
     };
     this.contacts.set(id, contact);
     return contact;
   }
 }
 
-// Database Storage Implementation
-export class DbStorage implements IStorage {
-  private db: any;
-
-  constructor() {
-    // Lazy load db to avoid circular dependencies
-    this.initDb();
-  }
-
-  private async initDb() {
-    try {
-      const { db } = await import('./db');
-      this.db = db;
-    } catch (error) {
-      console.error('Failed to initialize database:', error);
-      throw error;
-    }
-  }
-
-  // Categories
-  async getCategories(): Promise<Category[]> {
-    const { categories } = await import('@shared/schema');
-    const { desc } = await import('drizzle-orm');
-    return await this.db.select().from(categories).orderBy(categories.order);
-  }
-
-  async getCategoryBySlug(slug: string): Promise<Category | undefined> {
-    const { categories } = await import('@shared/schema');
-    const { eq } = await import('drizzle-orm');
-    const result = await this.db.select().from(categories).where(eq(categories.slug, slug));
-    return result[0];
-  }
-
-  async createCategory(insertCategory: InsertCategory): Promise<Category> {
-    const { categories } = await import('@shared/schema');
-    const result = await this.db.insert(categories).values(insertCategory).returning();
-    return result[0];
-  }
-
-  // Photos
-  async getPhotos(categoryId?: string, featured?: boolean): Promise<Photo[]> {
-    const { photos } = await import('@shared/schema');
-    const { eq, and } = await import('drizzle-orm');
-
-    let query = this.db.select().from(photos);
-
-    const conditions = [];
-    if (categoryId) conditions.push(eq(photos.category, categoryId));
-    if (featured !== undefined) conditions.push(eq(photos.isFeatured, featured));
-
-    if (conditions.length > 0) {
-      query = query.where(and(...conditions));
-    }
-
-    return await query.orderBy(photos.order);
-  }
-
-  async getPhotoById(id: string): Promise<Photo | undefined> {
-    const { photos } = await import('@shared/schema');
-    const { eq } = await import('drizzle-orm');
-    const result = await this.db.select().from(photos).where(eq(photos.id, id));
-    return result[0];
-  }
-
-  async createPhoto(insertPhoto: InsertPhoto): Promise<Photo> {
-    const { photos } = await import('@shared/schema');
-    const result = await this.db.insert(photos).values(insertPhoto).returning();
-    return result[0];
-  }
-
-  // Services
-  async getServices(): Promise<Service[]> {
-    const { services } = await import('@shared/schema');
-    return await this.db.select().from(services).orderBy(services.order);
-  }
-
-  async getServiceBySlug(slug: string): Promise<Service | undefined> {
-    const { services } = await import('@shared/schema');
-    const { eq } = await import('drizzle-orm');
-    const result = await this.db.select().from(services).where(eq(services.slug, slug));
-    return result[0];
-  }
-
-  async createService(insertService: InsertService): Promise<Service> {
-    const { services } = await import('@shared/schema');
-    const result = await this.db.insert(services).values(insertService).returning();
-    return result[0];
-  }
-
-  // Testimonials
-  async getTestimonials(approved?: boolean): Promise<Testimonial[]> {
-    const { testimonials } = await import('@shared/schema');
-    const { eq, desc } = await import('drizzle-orm');
-
-    let query = this.db.select().from(testimonials);
-
-    if (approved !== undefined) {
-      query = query.where(eq(testimonials.isApproved, approved));
-    }
-
-    return await query.orderBy(desc(testimonials.createdAt));
-  }
-
-  async createTestimonial(insertTestimonial: InsertTestimonial): Promise<Testimonial> {
-    const { testimonials } = await import('@shared/schema');
-    const result = await this.db.insert(testimonials).values(insertTestimonial).returning();
-    return result[0];
-  }
-
-  // Contacts
-  async getContacts(): Promise<Contact[]> {
-    const { contacts } = await import('@shared/schema');
-    const { desc } = await import('drizzle-orm');
-    return await this.db.select().from(contacts).orderBy(desc(contacts.createdAt));
-  }
-
-  async createContact(insertContact: InsertContact): Promise<Contact> {
-    const { contacts } = await import('@shared/schema');
-    const result = await this.db.insert(contacts).values(insertContact).returning();
-    return result[0];
-  }
-}
-
-// ─── Storage Factory ─────────────────────────────────────────────────────────
-// Creates a storage implementation that tries DbStorage first, then permanently
-// falls back to MemStorage on the first error (e.g. DB not running locally).
-// Uses an explicit delegation wrapper — NO Proxy — to avoid this-binding bugs.
-
-function createStorage(): IStorage {
-  const mem = new MemStorage();
-
-  if (!process.env.DATABASE_URL) {
-    console.log('[storage] No DATABASE_URL — using in-memory storage');
-    return mem;
-  }
-
-  console.log('[storage] DATABASE_URL found — attempting DbStorage with MemStorage fallback');
-
-  let db: DbStorage | null = null;
-  let useMem = false;
-
-  // Lazy-initialise DbStorage so import errors don't crash the process at startup
-  function getDb(): DbStorage {
-    if (!db) db = new DbStorage();
-    return db;
-  }
-
-  // Generic delegation helper — tries DB, falls back to mem on any error
-  async function delegate<T>(method: keyof IStorage, ...args: any[]): Promise<T> {
-    if (useMem) {
-      return (mem as any)[method](...args);
-    }
-    try {
-      return await ((getDb() as any)[method] as Function).apply(getDb(), args);
-    } catch (err) {
-      const msg = (err instanceof Error) ? err.message : String(err);
-      console.warn(`[storage] DbStorage.${method} failed (${msg}) — switching to MemStorage for all future calls`);
-      useMem = true;
-      return (mem as any)[method](...args);
-    }
-  }
-
-  // Explicit wrapper — every IStorage method listed to avoid any proxy/this issues
-  const wrapper: IStorage = {
-    // Categories
-    getCategories:     ()         => delegate('getCategories'),
-    getCategoryBySlug: (slug)     => delegate('getCategoryBySlug', slug),
-    createCategory:    (cat)      => delegate('createCategory', cat),
-    // Photos
-    getPhotos:         (cat, ft)  => delegate('getPhotos', cat, ft),
-    getPhotoById:      (id)       => delegate('getPhotoById', id),
-    createPhoto:       (photo)    => delegate('createPhoto', photo),
-    // Services
-    getServices:       ()         => delegate('getServices'),
-    getServiceBySlug:  (slug)     => delegate('getServiceBySlug', slug),
-    createService:     (svc)      => delegate('createService', svc),
-    // Testimonials
-    getTestimonials:   (approved) => delegate('getTestimonials', approved),
-    createTestimonial: (t)        => delegate('createTestimonial', t),
-    // Contacts
-    getContacts:       ()         => delegate('getContacts'),
-    createContact:     (c)        => delegate('createContact', c),
-  };
-
-  return wrapper;
-}
-
-export const storage = createStorage();
-
+export const storage = new MemStorage();

@@ -1,7 +1,6 @@
 import HeroSlideshow from "@/components/hero-slideshow";
 import FeaturedWork from "@/components/featured-work";
 import WhyChooseUs from "@/components/why-choose-us";
-import TestimonialsSlider from "@/components/testimonials-slider";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Camera, Film, BookImage, Sparkles, ArrowRight } from "lucide-react";
@@ -177,28 +176,34 @@ export default function Home() {
 
       <FeaturedWork />
       <WhyChooseUs />
-      <TestimonialsSlider />
 
-      {/* ── View More Client Stories CTA ─── */}
-      <div className="bg-black py-12 text-center relative">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[hsl(38,92%,58%)]/30 to-transparent" />
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <Link href="/testimonials">
-            <motion.span
-              className="btn-gold inline-flex items-center gap-3 px-10 py-4 rounded-full font-semibold text-base cursor-pointer shadow-xl"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.96 }}
-            >
-              View More Client Stories
-              <ArrowRight className="w-4 h-4" />
-            </motion.span>
-          </Link>
-        </motion.div>
+      {/* ── Book Your Shoot CTA ─── */}
+      <div className="bg-black py-16 text-center relative overflow-hidden border-t border-[hsl(38,92%,58%)]/20">
+        <div className="max-w-4xl mx-auto px-4 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl sm:text-4xl font-playfair font-bold text-white mb-4">
+              Ready to Capture Your Special Moments?
+            </h2>
+            <p className="text-white/60 text-base max-w-xl mx-auto mb-8 font-cormorant italic">
+              Get in touch to check date availability and customized photography packages for your special day.
+            </p>
+            <Link href="/contact">
+              <motion.span
+                className="btn-gold inline-flex items-center gap-3 px-10 py-4 rounded-full font-semibold text-base cursor-pointer shadow-xl"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
+              >
+                Book Now
+                <ArrowRight className="w-4 h-4" />
+              </motion.span>
+            </Link>
+          </motion.div>
+        </div>
       </div>
     </div>
   );

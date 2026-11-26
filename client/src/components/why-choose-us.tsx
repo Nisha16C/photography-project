@@ -156,7 +156,7 @@ export default function WhyChooseUs() {
           </h2>
           <div className="section-divider mb-5 mt-3" />
           <p className="text-white/50 text-base max-w-2xl mx-auto font-cormorant italic" data-testid="why-choose-us-subtitle">
-            Why Premium Couples Choose New Geeta Studio
+            Why Premium Couples Choose Himanshu Photography
           </p>
         </motion.div>
 

@@ -1,260 +1,211 @@
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Link, useLocation } from "wouter";
-import { LOCAL_IMAGES, PORTFOLIO_CATEGORIES } from "@/lib/constants";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef, useState, useEffect } from "react";
+import { Link } from "wouter";
+import { PORTFOLIO_CATEGORIES, LOCAL_IMAGES } from "@/lib/constants";
+import { Camera, ChevronLeft, ChevronRight, ArrowRight, Sparkles } from "lucide-react";
 
-const featuredImages = Object.entries(PORTFOLIO_CATEGORIES).map(([key, imgs]) => {
-  const getSrc = (i: any) => (typeof i === "string" ? i : i?.src || "");
-  const title = key.replace(/-Img$/i, "").replace(/-/g, " ");
-  return {
-    key,
-    title,
-    imgs: imgs.slice(0, 4).map(getSrc),
-    subtitle: `View ${title} gallery`,
-  };
-});
+interface FeaturedItem {
+  id: string;
+  category: string;
+  src: string;
+  alt: string;
+}
 
 export default function FeaturedWork() {
-  const [, setLocation] = useLocation();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [showLeftArrow, setShowLeftArrow] = useState(false);
-  const [showRightArrow, setShowRightArrow] = useState(true);
-  const [autoScrollActive, setAutoScrollActive] = useState(true);
-  const [scrollDirection, setScrollDirection] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
-  // Auto-scroll
-  useEffect(() => {
-    if (!autoScrollActive || !scrollContainerRef.current) return;
+  // Extract top photos across all categories for the slider
+  const featuredItems: FeaturedItem[] = Object.entries(PORTFOLIO_CATEGORIES).flatMap(
+    ([category, items]) => {
+      const getSrc = (i: any) => (typeof i === "string" ? i : i?.src || "");
+      return items.slice(0, 2).map((item, idx) => ({
+        id: `${category}-${idx}`,
+        category,
+        src: getSrc(item),
+        alt: typeof item === "string" ? `${category} Photo` : item?.alt || `${category} Photo`,
+      }));
+    }
+  );
+
+  // Fallback if no images found
+  const items = featuredItems.length > 0
+    ? featuredItems
+    : (LOCAL_IMAGES.portfolio || []).slice(0, 8).map((img, i) => ({
+        id: `portfolio-${i}`,
+        category: "Featured",
+        src: img.src,
+        alt: img.alt || "Featured Photography",
+      }));
+
+  // Update arrow button active states on scroll
+  const checkScroll = () => {
     const el = scrollContainerRef.current;
-    let frameId: number;
-    let last = 0;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 10);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
+  };
 
-    const tick = (ts: number) => {
-      if (!last) last = ts;
-      if (ts - last > 18) {
-        last = ts;
-        if (scrollDirection > 0 && el.scrollLeft >= el.scrollWidth - el.clientWidth - 10) {
-          setScrollDirection(-1);
-        } else if (scrollDirection < 0 && el.scrollLeft <= 10) {
-          setScrollDirection(1);
-        }
-        el.scrollLeft += scrollDirection * 2.5;
+  // Scroll smoothly left or right
+  const scroll = (direction: "left" | "right") => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    const scrollAmount = el.clientWidth * 0.75;
+    el.scrollBy({
+      left: direction === "right" ? scrollAmount : -scrollAmount,
+      behavior: "smooth",
+    });
+  };
+
+  // Auto-slide effect from left to right smoothly
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = setInterval(() => {
+      const el = scrollContainerRef.current;
+      if (!el) return;
+
+      // When reaching the right end, loop back smoothly to start
+      if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 20) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: 340, behavior: "smooth" });
       }
-      frameId = requestAnimationFrame(tick);
-    };
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, [autoScrollActive, scrollDirection]);
+    }, 3200);
 
-  const handleScroll = () => {
-    if (!scrollContainerRef.current) return;
-    const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
-    setShowLeftArrow(scrollLeft > 20);
-    setShowRightArrow(scrollLeft < scrollWidth - clientWidth - 20);
-  };
-
-  const scrollLeft = () => {
-    setAutoScrollActive(false);
-    scrollContainerRef.current?.scrollBy({ left: -320, behavior: "smooth" });
-  };
-  const scrollRight = () => {
-    setAutoScrollActive(false);
-    scrollContainerRef.current?.scrollBy({ left: 320, behavior: "smooth" });
-  };
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
   return (
-    <section className="py-20 bg-background relative overflow-hidden">
-      {/* Subtle background texture */}
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: `repeating-linear-gradient(
-            45deg,
-            hsl(38,92%,58%) 0px,
-            hsl(38,92%,58%) 1px,
-            transparent 1px,
-            transparent 40px
-          )`,
-        }}
-      />
+    <section className="py-20 bg-background relative overflow-hidden border-t border-[hsl(38,92%,58%)]/15">
+      {/* Ambient background glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-[hsl(38,92%,58%)]/5 blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        {/* Section header */}
-        <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-        >
-          <motion.p
-            className="text-[hsl(38,92%,58%)] text-xs font-cinzel tracking-[0.35em] uppercase mb-4"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            Our Portfolio
-          </motion.p>
-          <h2 className="text-4xl sm:text-5xl font-playfair font-bold mb-4" data-testid="featured-work-title">
-            <motion.span
-              className="inline-block text-white"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              viewport={{ once: true }}
-            >
-              Featured&nbsp;
-            </motion.span>
-            <motion.span
-              className="inline-block gradient-text-gold"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.5 }}
-              viewport={{ once: true }}
-            >
-              Work
-            </motion.span>
-          </h2>
-          <motion.div
-            className="section-divider mt-4 mb-5"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            viewport={{ once: true }}
-          />
-          <motion.p
-            className="text-white/50 text-base max-w-xl mx-auto font-cormorant italic"
-            data-testid="featured-work-subtitle"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            viewport={{ once: true }}
-          >
-            A glimpse into some of our most cherished moments captured for couples and families across Madhya Pradesh.
-          </motion.p>
-        </motion.div>
-
-        {/* Scrollable rail */}
-        <div className="relative">
-          {/* Left arrow */}
-          {showLeftArrow && (
-            <motion.button
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 glass border border-white/10 p-3 rounded-full text-white hover:border-[hsl(38,92%,58%)]/50 hover:text-[hsl(38,92%,58%)] transition-all shadow-xl -translate-x-4"
-              onClick={scrollLeft}
-              aria-label="Scroll left"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </motion.button>
-          )}
-
-          {/* Right arrow */}
-          {showRightArrow && (
-            <motion.button
-              initial={{ opacity: 0, x: 10 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 glass border border-white/10 p-3 rounded-full text-white hover:border-[hsl(38,92%,58%)]/50 hover:text-[hsl(38,92%,58%)] transition-all shadow-xl translate-x-4"
-              onClick={scrollRight}
-              aria-label="Scroll right"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </motion.button>
-          )}
-
-          <div
-            ref={scrollContainerRef}
-            className="overflow-x-auto hide-scrollbar pb-4 pt-2"
-            onScroll={handleScroll}
-            onMouseEnter={() => setAutoScrollActive(false)}
-            onMouseLeave={() => setAutoScrollActive(true)}
-          >
-            <div className="flex space-x-5 min-w-max px-2">
-              {featuredImages.map((category, index) => (
-                <motion.div
-                  key={category.title}
-                  className="group cursor-pointer w-72 flex-shrink-0"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: index * 0.1 }}
-                  viewport={{ once: false, margin: "-80px" }}
-                  data-testid={`featured-image-${index}`}
-                >
-                  <button
-                    onClick={() => setLocation(`/portfolio?category=${encodeURIComponent(category.key)}`)}
-                    aria-label={`Open ${category.title} gallery`}
-                    className="w-full text-left"
-                  >
-                    <motion.div
-                      className="relative overflow-hidden rounded-2xl aspect-[3/4] shadow-2xl card-gold-border"
-                      whileHover={{ y: -8, scale: 1.02 }}
-                      transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                    >
-                      {/* Collage grid */}
-                      <div className="grid grid-cols-2 grid-rows-2 h-full w-full">
-                        {category.imgs.map((src, i) => (
-                          <div key={i} className="overflow-hidden">
-                            <img
-                              src={src || LOCAL_IMAGES.portfolio?.[0]?.src}
-                              alt={`${category.title}-${i}`}
-                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                              loading="lazy"
-                            />
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Hover overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-5">
-                        <motion.div
-                          initial={{ y: 15, opacity: 0 }}
-                          whileInView={{ y: 0, opacity: 1 }}
-                          className="text-white"
-                        >
-                          <h3 className="text-lg font-playfair font-semibold capitalize mb-1">{category.title}</h3>
-                          <div className="flex items-center gap-2 text-[hsl(38,92%,58%)] text-sm font-medium">
-                            <span>Explore gallery</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </div>
-                        </motion.div>
-                      </div>
-
-                      {/* Category label badge (always visible) */}
-                      <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-white/80 text-xs font-cinzel tracking-wider capitalize border border-white/10 opacity-90 group-hover:opacity-0 transition-opacity duration-300">
-                        {category.title}
-                      </div>
-                    </motion.div>
-                  </button>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* View all */}
-          <motion.div
-            className="mt-10 text-center"
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header with Left / Right Slider Controls */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <Link href="/portfolio">
-              <motion.span
-                className="inline-flex items-center gap-2 text-[hsl(38,92%,58%)] hover:text-[hsl(45,100%,72%)] font-semibold font-cinzel tracking-wider text-sm uppercase cursor-pointer group"
-                whileHover={{ x: 4 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                <span>View all categories</span>
-                <motion.span
-                  className="group-hover:translate-x-1 transition-transform"
-                >
-                  <ArrowRight className="w-4 h-4" />
-                </motion.span>
-              </motion.span>
-            </Link>
+            <div className="flex items-center gap-2 mb-3">
+              <Sparkles className="w-4 h-4 text-[hsl(38,92%,58%)]" />
+              <p className="text-[hsl(38,92%,58%)] text-xs font-cinzel tracking-[0.35em] uppercase">
+                Captured Moments
+              </p>
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-playfair font-bold text-foreground" data-testid="featured-work-title">
+              Featured Work
+            </h2>
+            <div className="w-20 h-1 bg-gradient-to-r from-[hsl(38,92%,58%)] to-transparent mt-3 mb-4" />
+            <p className="text-muted-foreground text-base max-w-xl font-cormorant italic" data-testid="featured-work-subtitle">
+              Slide through our handpicked collection of weddings, pre-weddings, and festive celebrations across Madhya Pradesh.
+            </p>
           </motion.div>
+
+          {/* Slider Arrow Controls */}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => scroll("left")}
+              disabled={!canScrollLeft}
+              className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+                canScrollLeft
+                  ? "border-[hsl(38,92%,58%)] text-[hsl(38,92%,58%)] hover:bg-[hsl(38,92%,58%)] hover:text-black shadow-md"
+                  : "border-border text-muted-foreground/40 cursor-not-allowed"
+              }`}
+              aria-label="Slide Left"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            <button
+              onClick={() => scroll("right")}
+              disabled={!canScrollRight}
+              className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+                canScrollRight
+                  ? "border-[hsl(38,92%,58%)] text-[hsl(38,92%,58%)] hover:bg-[hsl(38,92%,58%)] hover:text-black shadow-md"
+                  : "border-border text-muted-foreground/40 cursor-not-allowed"
+              }`}
+              aria-label="Slide Right"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+
+        {/* ── Horizontal Scrolling Carousel ───────────────────── */}
+        <div
+          ref={scrollContainerRef}
+          onScroll={checkScroll}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          className="flex gap-6 overflow-x-auto scrollbar-none py-4 px-1 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 snap-x snap-mandatory scroll-smooth"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {items.map((item, index) => (
+            <motion.div
+              key={item.id}
+              className="snap-start shrink-0 w-[280px] sm:w-[320px] lg:w-[340px] group cursor-pointer"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: (index % 4) * 0.1 }}
+              viewport={{ once: true }}
+              data-testid={`featured-image-${index}`}
+            >
+              <Link href={`/portfolio?category=${encodeURIComponent(item.category)}`}>
+                <div className="relative overflow-hidden rounded-2xl aspect-[3/4] border border-[hsl(38,92%,58%)]/20 shadow-xl group-hover:border-[hsl(38,92%,58%)]/60 transition-all duration-500 bg-card">
+                  {/* Photo Image */}
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                    loading="lazy"
+                  />
+
+                  {/* Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-300" />
+
+                  {/* Top Category Badge */}
+                  <div className="absolute top-4 left-4 z-10">
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-black/60 text-[hsl(38,92%,58%)] border border-[hsl(38,92%,58%)]/30 backdrop-blur-md shadow-sm">
+                      {item.category}
+                    </span>
+                  </div>
+
+                  {/* Top Right Camera Icon */}
+                  <div className="absolute top-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="w-9 h-9 rounded-full bg-[hsl(38,92%,58%)] text-black flex items-center justify-center shadow-lg">
+                      <Camera className="w-4 h-4" />
+                    </div>
+                  </div>
+
+                  {/* Bottom Caption & View Gallery link */}
+                  <div className="absolute bottom-0 left-0 right-0 p-5 z-10">
+                    <h3 className="text-xl font-playfair font-bold text-white mb-1 group-hover:text-[hsl(38,92%,58%)] transition-colors">
+                      {item.category}
+                    </h3>
+                    <p className="text-xs text-white/70 flex items-center gap-1.5 font-medium group-hover:text-white transition-colors">
+                      <span>Explore Gallery</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[hsl(38,92%,58%)] group-hover:translate-x-1 transition-transform" />
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Bottom CTA to view full portfolio */}
+        <div className="mt-12 text-center">
+          <Link href="/portfolio">
+            <span className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-[hsl(38,92%,58%)] hover:text-white transition-colors cursor-pointer group">
+              <span>View Complete Portfolio Gallery</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+            </span>
+          </Link>
         </div>
       </div>
     </section>

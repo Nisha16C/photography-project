@@ -1,412 +1,284 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, X, Sparkles, Heart, Star } from "lucide-react";
-import WEDDING_BG from "@/assets/images/portfolio/weddings-Img/indian-bride-and-groom-at-amazing-hindu-wedding-ceremony-photo.jpeg";
+import { Play, X, Film, Sparkles, ExternalLink, Calendar, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
+import { YOUTUBE_VIDEOS, type VideoItem } from "@/lib/constants";
 
-const VIDEOS = [
-  {
-    id: "new-video-1",
-    title: "Cinematic Highlights",
-    url: "https://youtu.be/85gXY1PQF3I?si=4248fZjyLzQcL6ui",
-    embedUrl: "https://www.youtube.com/embed/85gXY1PQF3I?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/85gXY1PQF3I/maxresdefault.jpg",
-  },
-  {
-    id: "new-video-2",
-    title: "Wedding Teaser",
-    url: "https://youtu.be/8YjmTQU9pfo?si=Lp1Q6mDNFAkJuP1m",
-    embedUrl: "https://www.youtube.com/embed/8YjmTQU9pfo?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/8YjmTQU9pfo/maxresdefault.jpg",
-  },
-  {
-    id: "video-1",
-    title: "Wedding Highlights",
-    url: "https://youtu.be/v7_41JK2i-Q?si=GSY3ptGGmohhEUn-",
-    embedUrl: "https://www.youtube.com/embed/v7_41JK2i-Q?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/v7_41JK2i-Q/maxresdefault.jpg",
-  },
-  {
-    id: "video-2",
-    title: "Romantic Pre-Wedding",
-    url: "https://youtu.be/oEKYlPXY6Tw?si=HxggS-umWi9JenKH",
-    embedUrl: "https://www.youtube.com/embed/oEKYlPXY6Tw?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/oEKYlPXY6Tw/maxresdefault.jpg",
-  },
-  {
-    id: "video-3",
-    title: "Traditional Ceremony",
-    url: "https://youtu.be/jtt1drDuzmU?si=s1sTKrnDBdpQBafH",
-    embedUrl: "https://www.youtube.com/embed/jtt1drDuzmU?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/jtt1drDuzmU/maxresdefault.jpg",
-  },
-  {
-    id: "video-4",
-    title: "Engagement Story",
-    url: "https://youtu.be/4AAiNMxD_Hs?si=wYElwnNSo8Rsp8Rx",
-    embedUrl: "https://www.youtube.com/embed/4AAiNMxD_Hs?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/4AAiNMxD_Hs/maxresdefault.jpg",
-  },
-  {
-    id: "video-5",
-    title: "Haldi Celebration",
-    url: "https://youtu.be/iLYfR3aH5XU?si=MLgt7yW7M1eNTwt1",
-    embedUrl: "https://www.youtube.com/embed/iLYfR3aH5XU?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/iLYfR3aH5XU/maxresdefault.jpg",
-  },
-  {
-    id: "video-6",
-    title: "Mehndi Night",
-    url: "https://youtu.be/-4rmg3bP8Qk?si=qnkOG1wolYg75xD1",
-    embedUrl: "https://www.youtube.com/embed/-4rmg3bP8Qk?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/-4rmg3bP8Qk/maxresdefault.jpg",
-  },
-  {
-    id: "video-7",
-    title: "Reception Highlights",
-    url: "https://youtu.be/Q6cz7D6AOrc?si=bvZv1G_pPUGXB1yU",
-    embedUrl: "https://www.youtube.com/embed/Q6cz7D6AOrc?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/Q6cz7D6AOrc/maxresdefault.jpg",
-  },
-  {
-    id: "video-8",
-    title: "Love Story",
-    url: "https://youtu.be/Y0yGVjZqaAc?si=FQ13fFd-_qW5xDuk",
-    embedUrl: "https://www.youtube.com/embed/Y0yGVjZqaAc?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/Y0yGVjZqaAc/maxresdefault.jpg",
-  },
-  {
-    id: "video-9",
-    title: "Cinematic Wedding",
-    url: "https://youtu.be/Yz6W4Db_5AU?si=TWK9Cr7C8csyUn-8",
-    embedUrl: "https://www.youtube.com/embed/Yz6W4Db_5AU?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/Yz6W4Db_5AU/maxresdefault.jpg",
-  },
-  {
-    id: "video-10",
-    title: "Beautiful Moments",
-    url: "https://youtu.be/4RkWMYpN9gE?si=yhOvO2xuVIZM8kCi",
-    embedUrl: "https://www.youtube.com/embed/4RkWMYpN9gE?autoplay=1&mute=1",
-    thumbnail: "https://img.youtube.com/vi/4RkWMYpN9gE/maxresdefault.jpg",
-  },
-];
-
-// Animation variants
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.05
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut"
-    }
-  }
-};
-
-const floatingAnimation = {
-  y: [0, -10, 0],
-  transition: {
-    duration: 3,
-    repeat: Infinity,
-    ease: "easeInOut"
-  }
-};
+const categories = ["All Films", "Wedding Films", "Pre-Wedding", "Teasers", "Ceremony"];
 
 export default function Videos() {
-  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
+  const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
+  const [activeCategory, setActiveCategory] = useState("All Films");
 
-  const closeModal = () => {
-    setSelectedVideo(null);
-  };
+  // Close modal with Esc key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedVideo(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  // Filter videos by category
+  const filteredVideos = activeCategory === "All Films"
+    ? YOUTUBE_VIDEOS
+    : YOUTUBE_VIDEOS.filter((v) => v.category === activeCategory);
 
   return (
-    <div className="pt-16 relative min-h-screen overflow-hidden">
-      {/* Optimized Background with Particles */}
-      <div className="fixed inset-0 -z-10">
-        <div
-          className="absolute inset-0 w-full h-full bg-cover bg-center"
-          style={{
-            backgroundImage: `url(${WEDDING_BG})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            filter: 'brightness(0.3) blur(1px)',
-            willChange: 'transform'
-          }}
-        />
+    <div className="pt-16 bg-background min-h-screen">
+      {/* ── Hero / Header Section ───────────────────────────── */}
+      <section className="pt-12 pb-16 relative overflow-hidden">
+        {/* Ambient gold glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[650px] h-48 bg-[hsl(38,92%,58%)]/5 blur-[100px] pointer-events-none" />
 
-        {/* Optimized particles - reduced from 15 to 6 */}
-        {[...Array(6)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              width: `${Math.random() * 8 + 3}px`,
-              height: `${Math.random() * 8 + 3}px`,
-              backgroundColor: i % 3 === 0 ? '#fecdd3' : i % 3 === 1 ? '#fde68a' : '#ddd6fe',
-              opacity: Math.random() * 0.4 + 0.2,
-              willChange: 'transform'
-            }}
-            animate={{
-              y: [0, -30, 0],
-              x: [0, Math.random() * 15 - 7.5, 0],
-            }}
-            transition={{
-              duration: Math.random() * 8 + 8,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Hero Section with Enhanced Animation */}
-      <div className="relative z-10 h-[60vh] flex flex-col items-center justify-center overflow-hidden">
-        <motion.div
-          className="absolute inset-0 flex items-center justify-center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-        >
-          {/* Optimized floating decorative elements - reduced from 4 to 2 */}
-          <motion.div
-            className="absolute top-1/4 left-1/4 text-accent/30"
-            animate={floatingAnimation}
-            style={{ willChange: 'transform' }}
-          >
-            <Heart size={48} />
-          </motion.div>
-          <motion.div
-            className="absolute bottom-1/3 right-1/4 text-accent/30"
-            animate={{
-              ...floatingAnimation,
-              transition: { ...floatingAnimation.transition, delay: 1.5 }
-            }}
-            style={{ willChange: 'transform' }}
-          >
-            <Sparkles size={48} />
-          </motion.div>
-        </motion.div>
-
-        <motion.h1
-          className="text-4xl sm:text-6xl md:text-8xl font-playfair font-bold text-white tracking-wider text-center mb-6 px-4"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-        >
-          CINEMATOGRAPHY
-        </motion.h1>
-
-        <motion.div
-          className="flex gap-4 mt-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-        >
-          {[1, 2, 3, 4, 5].map((star) => (
-            <motion.div
-              key={star}
-              animate={{
-                scale: [1, 1.2, 1],
-                rotate: [0, 15, 0]
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                delay: star * 0.2
-              }}
-            >
-              <Star className="w-8 h-8 fill-accent text-accent" />
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <motion.p
-          className="text-xl text-white/80 mt-6 max-w-2xl text-center px-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-        >
-          Capturing your most precious moments with artistry and emotion
-        </motion.p>
-      </div>
-
-      {/* Videos Section */}
-      <section className="relative z-10 py-16 bg-gradient-to-b from-black/80 to-black/90">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <motion.div 
+            className="text-center max-w-3xl mx-auto mb-12"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
           >
-            <motion.h2
-              className="text-3xl sm:text-5xl lg:text-6xl font-bold mb-6 text-blue-400 px-2"
-              style={{ fontFamily: "'Tangerine', cursive", fontWeight: 700 }}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-              viewport={{ once: true }}
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <Film className="w-4 h-4 text-[hsl(38,92%,58%)]" />
+              <p className="text-[hsl(38,92%,58%)] text-xs font-cinzel tracking-[0.35em] uppercase">
+                Cinematic Stories in Motion
+              </p>
+            </div>
+            <h1 
+              className="text-5xl sm:text-6xl font-bold mb-4 gradient-text-animated"
+              style={{ fontFamily: "'Playfair Display', serif" }}
+              data-testid="videos-title"
             >
-              Wedding Cinematography – Your Story, Beautifully Told
-            </motion.h2>
-            <motion.p
-              className="text-white text-xl max-w-3xl mx-auto leading-relaxed"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              viewport={{ once: true }}
+              Video Gallery
+            </h1>
+            <div className="section-divider mb-5" />
+            <p 
+              className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto font-cormorant italic"
+              data-testid="videos-subtitle"
             >
-              We transform real weddings into cinematic experiences. With years of legacy in wedding cinematography,
-              we specialize in visually rich, emotionally compelling wedding films.
-            </motion.p>
+              Experience our filmmaking and artistic storytelling. Each film is crafted with high-definition cinematography, emotional pacing, and rich color grading.
+            </p>
           </motion.div>
 
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-          >
-            {VIDEOS.map((video, index) => (
-              <motion.div
-                key={video.id}
-                variants={itemVariants}
-                className="group cursor-pointer relative overflow-hidden rounded-2xl shadow-2xl transition-all duration-300 bg-black/30 backdrop-blur-sm border border-white/10 hover:shadow-accent/20"
-                whileHover={{
-                  y: -8,
-                }}
-                style={{ willChange: 'transform' }}
-                onClick={() => setSelectedVideo(video.embedUrl)}
+          {/* ── Category Filter Pills ────────────────────────── */}
+          <div className="flex flex-wrap justify-center gap-2.5 mb-14">
+            {categories.map((category) => (
+              <button
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all cursor-pointer ${
+                  activeCategory === category
+                    ? "bg-[hsl(38,92%,58%)] text-black shadow-[0_0_18px_rgba(212,175,55,0.4)] scale-105"
+                    : "bg-card/80 text-muted-foreground hover:text-white hover:bg-card border border-border"
+                }`}
               >
-                <div className="relative aspect-video overflow-hidden">
-                  <img
-                    src={video.thumbnail}
-                    alt={video.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    style={{ willChange: 'transform' }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-center justify-center opacity-60 group-hover:opacity-90 transition-opacity duration-300">
-                    <div className="bg-accent/90 p-5 rounded-full backdrop-blur-sm border-2 border-white/20 group-hover:scale-110 transition-transform duration-300">
-                      <Play className="w-10 h-10 text-white fill-current" />
+                {category}
+              </button>
+            ))}
+          </div>
+
+          {/* ── Video Cards Grid ─────────────────────────────── */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            {filteredVideos.map((video, index) => {
+              const thumbnailUrl = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
+
+              return (
+                <motion.div
+                  key={video.id}
+                  layout
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.5, delay: (index % 4) * 0.1 }}
+                  className="group relative cursor-pointer"
+                  onClick={() => setSelectedVideo(video)}
+                  data-testid={`video-card-${index}`}
+                >
+                  <div className="glass-gold rounded-3xl overflow-hidden border border-[hsl(38,92%,58%)]/20 group-hover:border-[hsl(38,92%,58%)]/60 shadow-xl group-hover:shadow-[0_12px_40px_rgba(0,0,0,0.85)] transition-all duration-500 bg-card flex flex-col h-full">
+                    {/* 16:9 Thumbnail Container */}
+                    <div className="relative aspect-video w-full overflow-hidden bg-black">
+                      <img 
+                        src={thumbnailUrl}
+                        alt={video.title}
+                        className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
+                        loading="lazy"
+                      />
+
+                      {/* Dark cinematic gradient */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+
+                      {/* Top Badges */}
+                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
+                        <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-black/70 text-[hsl(38,92%,58%)] border border-[hsl(38,92%,58%)]/30 backdrop-blur-md shadow-sm">
+                          {video.category}
+                        </span>
+                        <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-black/60 text-white/90 border border-white/10 backdrop-blur-md">
+                          {video.duration}
+                        </span>
+                      </div>
+
+                      {/* Center Animated Play Button */}
+                      <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                        <div className="relative flex items-center justify-center">
+                          {/* Pulsing ring on hover */}
+                          <div className="absolute inset-0 rounded-full bg-[hsl(38,92%,58%)] opacity-0 group-hover:opacity-40 group-hover:animate-ping transition-all" />
+                          <div className="w-16 h-16 rounded-full bg-[hsl(38,92%,58%)] text-black flex items-center justify-center shadow-[0_0_30px_rgba(212,175,55,0.7)] group-hover:scale-115 transition-transform duration-300">
+                            <Play className="w-7 h-7 fill-black ml-1" />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Watch Preview Indicator */}
+                      <div className="absolute bottom-3 right-4 z-10 text-[11px] text-white/75 font-cinzel uppercase tracking-wider flex items-center gap-1 group-hover:text-[hsl(38,92%,58%)] transition-colors">
+                        <span>Click to Play</span>
+                        <Play className="w-3 h-3 fill-current" />
+                      </div>
+                    </div>
+
+                    {/* Card Content */}
+                    <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 
+                          className="text-xl sm:text-2xl font-playfair font-bold text-foreground mb-2 group-hover:text-[hsl(38,92%,58%)] transition-colors"
+                          data-testid={`video-title-${index}`}
+                        >
+                          {video.title}
+                        </h3>
+                        <p 
+                          className="text-sm text-muted-foreground leading-relaxed font-cormorant italic"
+                          data-testid={`video-description-${index}`}
+                        >
+                          {video.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 pt-4 border-t border-border/50 flex items-center justify-between">
+                        <span className="text-xs font-semibold text-[hsl(38,92%,58%)] flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                          <span>Watch Cinematic Film</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                        
+                        <a
+                          href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          title="Open on YouTube"
+                          className="text-muted-foreground hover:text-red-500 transition-colors p-1.5"
+                        >
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      </div>
                     </div>
                   </div>
+                </motion.div>
+              );
+            })}
+          </div>
 
-                  {/* Hover overlay effect */}
-                  <div className="absolute inset-0 bg-accent/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-
-                {/* Title always visible at bottom */}
-                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent">
-                  <h3 className="text-white font-semibold text-lg text-center">
-                    {video.title}
-                  </h3>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+          {/* ── Bottom Booking CTA ────────────────────────────── */}
+          <div className="mt-20 text-center">
+            <div className="glass-gold rounded-3xl p-10 sm:p-12 border border-[hsl(38,92%,58%)]/25 max-w-3xl mx-auto shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-[hsl(38,92%,58%)]/10 rounded-full blur-[80px] pointer-events-none" />
+              
+              <h2 className="text-3xl sm:text-4xl font-playfair font-bold text-foreground mb-3">
+                Want a Cinematic Film for Your Wedding?
+              </h2>
+              <p className="text-muted-foreground text-base max-w-xl mx-auto mb-8 font-cormorant italic">
+                From teaser highlights to complete royal wedding films, we direct, shoot, and color grade your memories with cinematic perfection.
+              </p>
+              
+              <Link href="/contact">
+                <span className="btn-gold px-10 py-4 rounded-full font-semibold text-base shadow-xl inline-flex items-center gap-3 cursor-pointer hover:scale-105 transition-all">
+                  <Calendar className="w-4 h-4 text-black" />
+                  Book Now
+                  <ArrowRight className="w-4 h-4 text-black" />
+                </span>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <motion.section
-        className="relative z-10 py-16 bg-black/50"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
-            {[
-              { number: "100+", label: "Weddings Captured" },
-              { number: "4+", label: "Years Experience" },
-              { number: "100%", label: "Client Satisfaction" },
-              // { number: "24", label: "Awards Won" }
-            ].map((stat, index) => (
-              <motion.div
-                key={index}
-                className="text-center p-6 bg-black/30 rounded-2xl border border-white/10 backdrop-blur-sm"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: "rgba(255, 255, 255, 0.05)"
-                }}
-              >
-                <motion.div
-                  className="text-3xl sm:text-4xl md:text-5xl font-bold text-accent mb-2"
-                  initial={{ scale: 0.8 }}
-                  whileInView={{ scale: 1 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 + 0.2 }}
-                  viewport={{ once: true }}
-                >
-                  {stat.number}
-                </motion.div>
-                <div className="text-white/80 text-sm md:text-base">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </motion.section>
-
-      {/* Video Modal */}
+      {/* ── Interactive Cinema Video Lightbox Modal ─────────── */}
       <AnimatePresence>
         {selectedVideo && (
           <motion.div
-            className="fixed inset-0 bg-black/95 z-[9999] flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/95 backdrop-blur-xl z-[99999] flex items-center justify-center p-4 sm:p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={closeModal}
+            onClick={() => setSelectedVideo(null)}
+            data-testid="video-modal"
           >
-            <motion.div
-              className="absolute inset-0"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            />
-
-            <motion.button
-              className="absolute top-6 right-6 z-10 text-white bg-black/30 hover:bg-accent/80 hover:text-white rounded-full p-2 transition-colors"
-              onClick={closeModal}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
+            {/* Close Button */}
+            <button
+              onClick={() => setSelectedVideo(null)}
+              className="absolute top-5 right-5 sm:top-7 sm:right-7 z-20 w-12 h-12 rounded-full bg-white/10 hover:bg-[hsl(38,92%,58%)] text-white hover:text-black flex items-center justify-center transition-all cursor-pointer shadow-lg"
+              aria-label="Close Video Modal"
+              data-testid="button-close-modal"
             >
-              <X className="w-8 h-8" />
-            </motion.button>
+              <X className="w-6 h-6" />
+            </button>
 
+            {/* Modal Content Box */}
             <motion.div
-              className="w-full max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl relative z-20"
-              initial={{ scale: 0.7, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.7, opacity: 0 }}
-              transition={{ type: "spring", damping: 20, stiffness: 300 }}
+              className="w-full max-w-5xl rounded-3xl overflow-hidden bg-card border border-[hsl(38,92%,58%)]/30 shadow-[0_20px_70px_rgba(0,0,0,0.95)]"
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              transition={{ type: "spring", stiffness: 300, damping: 25 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <iframe
-                src={selectedVideo}
-                title="YouTube video player"
-                className="w-full h-full rounded-2xl"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
+              {/* Responsive 16:9 Iframe Embed */}
+              <div className="relative aspect-video w-full bg-black">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${selectedVideo.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+                  title={selectedVideo.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              </div>
+
+              {/* Video Info Footer inside modal */}
+              <div className="p-6 sm:p-7 bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-border">
+                <div>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[hsl(38,92%,58%)]/15 text-[hsl(38,92%,58%)] border border-[hsl(38,92%,58%)]/30">
+                      {selectedVideo.category}
+                    </span>
+                    <span className="text-xs text-muted-foreground">• {selectedVideo.duration}</span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-playfair font-bold text-foreground">
+                    {selectedVideo.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground font-cormorant italic mt-1">
+                    {selectedVideo.description}
+                  </p>
+                </div>
+
+                <div className="shrink-0 flex items-center gap-3">
+                  <a
+                    href={`https://www.youtube.com/watch?v=${selectedVideo.youtubeId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-full border border-border hover:border-red-500 text-xs font-semibold text-foreground hover:text-red-400 transition-all flex items-center gap-1.5"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Watch on YouTube</span>
+                  </a>
+                  
+                  <Link href="/contact" onClick={() => setSelectedVideo(null)}>
+                    <span className="btn-gold px-5 py-2 rounded-full text-xs font-semibold text-black cursor-pointer shadow-md inline-flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5" />
+                      Book Shoot
+                    </span>
+                  </Link>
+                </div>
+              </div>
             </motion.div>
           </motion.div>
         )}
