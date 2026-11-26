@@ -1,11 +1,11 @@
 export const PHOTOGRAPHER_INFO = {
   name: "Himanshu Chaurasiya",
   phone: "+91 7400823680",
-  email: "himanshu2015@gmail.com",
+  email: "himanshuchaurasiaya5811@gmail.com",
   address: "Dhawari, Lane No. 1, Satna, Madhya Pradesh",
   experience: "5+ years",
   specialties: ["Wedding Photography", "Pre-Wedding Shoots", "Event Photography"],
-  instagram: "https://www.instagram.com/himanshu_photography_satna?igsh=MWhoem94b3VocWV0YQ==",
+  instagram: "https://www.instagram.com/satna_wedding_photographer?avpt=MWhoem94b3VocWV0YQ==",
   youtube: "https://youtube.com/@himanshuchaurasiaphotography?si=iWoR5PuoQ_VpWU8v",
   whatsapp: "https://wa.me/917400823680"
 };
