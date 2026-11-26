@@ -56,7 +56,14 @@ export class MemStorage implements IStorage {
 
     categoryData.forEach(cat => {
       const id = randomUUID();
-      this.categories.set(id, { ...cat, id });
+      this.categories.set(id, { 
+        id, 
+        name: cat.name,
+        slug: cat.slug,
+        description: cat.description ?? null,
+        coverImage: cat.coverImage ?? null,
+        order: cat.order ?? 0,
+      });
     });
 
     // Seed services
@@ -108,7 +115,16 @@ export class MemStorage implements IStorage {
 
     serviceData.forEach(service => {
       const id = randomUUID();
-      this.services.set(id, { ...service, id });
+      this.services.set(id, { 
+        id,
+        title: service.title,
+        slug: service.slug,
+        description: service.description,
+        basePrice: service.basePrice,
+        features: (service.features as string[]) ?? null,
+        isPopular: service.isPopular ?? false,
+        order: service.order ?? 0,
+      });
     });
 
     // Seed testimonials
@@ -142,8 +158,15 @@ export class MemStorage implements IStorage {
     testimonialData.forEach(testimonial => {
       const id = randomUUID();
       this.testimonials.set(id, { 
-        ...testimonial, 
-        id, 
+        id,
+        clientName: testimonial.clientName,
+        eventType: testimonial.eventType,
+        rating: testimonial.rating,
+        body: testimonial.body,
+        clientImage: testimonial.clientImage ?? null,
+        eventDate: testimonial.eventDate ?? null,
+        location: testimonial.location ?? null,
+        isApproved: testimonial.isApproved ?? true,
         createdAt: new Date()
       });
     });
@@ -151,7 +174,7 @@ export class MemStorage implements IStorage {
 
   // Categories
   async getCategories(): Promise<Category[]> {
-    return Array.from(this.categories.values()).sort((a, b) => a.order - b.order);
+    return Array.from(this.categories.values()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   }
 
   async getCategoryBySlug(slug: string): Promise<Category | undefined> {
@@ -160,7 +183,14 @@ export class MemStorage implements IStorage {
 
   async createCategory(insertCategory: InsertCategory): Promise<Category> {
     const id = randomUUID();
-    const category: Category = { ...insertCategory, id };
+    const category: Category = { 
+      id,
+      name: insertCategory.name,
+      slug: insertCategory.slug,
+      description: insertCategory.description ?? null,
+      coverImage: insertCategory.coverImage ?? null,
+      order: insertCategory.order ?? 0,
+    };
     this.categories.set(id, category);
     return category;
   }
@@ -177,7 +207,7 @@ export class MemStorage implements IStorage {
       photos = photos.filter(photo => photo.isFeatured === featured);
     }
     
-    return photos.sort((a, b) => a.order - b.order);
+    return photos.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   }
 
   async getPhotoById(id: string): Promise<Photo | undefined> {
@@ -187,8 +217,14 @@ export class MemStorage implements IStorage {
   async createPhoto(insertPhoto: InsertPhoto): Promise<Photo> {
     const id = randomUUID();
     const photo: Photo = { 
-      ...insertPhoto, 
-      id, 
+      id,
+      title: insertPhoto.title,
+      image: insertPhoto.image,
+      altText: insertPhoto.altText,
+      caption: insertPhoto.caption ?? null,
+      category: insertPhoto.category ?? null,
+      isFeatured: insertPhoto.isFeatured ?? false,
+      order: insertPhoto.order ?? 0,
       createdAt: new Date()
     };
     this.photos.set(id, photo);
@@ -197,7 +233,7 @@ export class MemStorage implements IStorage {
 
   // Services
   async getServices(): Promise<Service[]> {
-    return Array.from(this.services.values()).sort((a, b) => a.order - b.order);
+    return Array.from(this.services.values()).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   }
 
   async getServiceBySlug(slug: string): Promise<Service | undefined> {
@@ -206,7 +242,16 @@ export class MemStorage implements IStorage {
 
   async createService(insertService: InsertService): Promise<Service> {
     const id = randomUUID();
-    const service: Service = { ...insertService, id };
+    const service: Service = { 
+      id,
+      title: insertService.title,
+      slug: insertService.slug,
+      description: insertService.description,
+      basePrice: insertService.basePrice,
+      features: (insertService.features as string[]) ?? null,
+      isPopular: insertService.isPopular ?? false,
+      order: insertService.order ?? 0,
+    };
     this.services.set(id, service);
     return service;
   }
@@ -220,15 +265,22 @@ export class MemStorage implements IStorage {
     }
     
     return testimonials.sort((a, b) => 
-      new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+      (b.createdAt ? new Date(b.createdAt).getTime() : 0) - (a.createdAt ? new Date(a.createdAt).getTime() : 0)
     );
   }
 
   async createTestimonial(insertTestimonial: InsertTestimonial): Promise<Testimonial> {
     const id = randomUUID();
     const testimonial: Testimonial = { 
-      ...insertTestimonial, 
-      id, 
+      id,
+      clientName: insertTestimonial.clientName,
+      eventType: insertTestimonial.eventType,
+      rating: insertTestimonial.rating,
+      body: insertTestimonial.body,
+      clientImage: insertTestimonial.clientImage ?? null,
+      eventDate: insertTestimonial.eventDate ?? null,
+      location: insertTestimonial.location ?? null,
+      isApproved: insertTestimonial.isApproved ?? true,
       createdAt: new Date()
     };
     this.testimonials.set(id, testimonial);
@@ -238,15 +290,22 @@ export class MemStorage implements IStorage {
   // Contacts
   async getContacts(): Promise<Contact[]> {
     return Array.from(this.contacts.values()).sort((a, b) => 
-      new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+      (b.createdAt ? new Date(b.createdAt).getTime() : 0) - (a.createdAt ? new Date(a.createdAt).getTime() : 0)
     );
   }
 
   async createContact(insertContact: InsertContact): Promise<Contact> {
     const id = randomUUID();
     const contact: Contact = { 
-      ...insertContact, 
-      id, 
+      id,
+      name: insertContact.name,
+      email: insertContact.email,
+      phone: insertContact.phone,
+      eventType: insertContact.eventType,
+      eventDate: insertContact.eventDate ?? null,
+      city: insertContact.city ?? null,
+      budget: insertContact.budget ?? null,
+      message: insertContact.message ?? null,
       status: "new",
       createdAt: new Date()
     };
